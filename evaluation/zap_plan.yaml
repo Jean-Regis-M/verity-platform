@@ -1,0 +1,18 @@
+# OWASP ZAP automation plan for LOCAL servers only (API on 8765, built web app on 4765).
+# Run: zap -cmd -autorun evaluation/zap_plan.yaml   (set ZAP_OUT to the report folder)
+env:
+  contexts:
+    - name: verity-local
+      urls: [http://127.0.0.1:8765, http://127.0.0.1:4765]
+  parameters: { failOnError: true, progressToStdout: true }
+jobs:
+  - type: openapi
+    parameters: { apiUrl: http://127.0.0.1:8765/openapi.json, targetUrl: http://127.0.0.1:8765, context: verity-local }
+  - type: spider
+    parameters: { context: verity-local, url: http://127.0.0.1:4765, maxDuration: 2 }
+  - type: activeScan
+    parameters: { context: verity-local, maxScanDurationInMins: 20 }
+  - type: passiveScan-wait
+    parameters: { maxDuration: 5 }
+  - type: report
+    parameters: { template: traditional-json, reportDir: '${ZAP_OUT}', reportFile: zap-report.json }

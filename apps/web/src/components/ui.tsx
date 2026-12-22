@@ -1,5 +1,6 @@
 import { AlertTriangle, CheckCircle2, Info, Loader2, XCircle } from 'lucide-react'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 
 const variants = {
   primary: 'bg-accent text-accent-ink hover:brightness-110 border-transparent',
@@ -101,9 +102,16 @@ export function Select<T extends string>({
 }
 
 export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
+  const heading = useRef<HTMLHeadingElement>(null)
+  const { key } = useLocation()
+  // after moving within the app, put focus on the new heading so that a screen reader announces the page
+  useEffect(() => {
+    document.title = `${title} | Verity`
+    if (key !== 'default') heading.current?.focus({ preventScroll: true })
+  }, [title, key])
   return (
     <header className="mb-5">
-      <h1 className="font-serif text-3xl font-semibold tracking-tight">{title}</h1>
+      <h1 ref={heading} tabIndex={-1} className="font-serif text-3xl font-semibold tracking-tight outline-none">{title}</h1>
       {children && <p className="mt-1 max-w-3xl text-muted">{children}</p>}
     </header>
   )

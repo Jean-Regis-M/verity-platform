@@ -94,7 +94,7 @@ export default function Validation() {
           <Card key={name}>
             <h2 className="font-semibold">{label}</h2>
             <Table head={['Criterion', 'Measured', 'Result']} rows={c.criteria.map((x) => [`${x.id}. ${x.criterion}`, x.value, x.passed ? 'Passed' : 'Failed'])} />
-            <div className="mt-3 grid gap-4 md:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <h3 className="text-sm font-medium">Confusion at a 0.5 cut</h3>
                 <Table head={['Truly', 'Read as human', 'Read as machine']} rows={[['Human', k.human_as_human, k.human_as_ai], ['Machine', k.ai_as_human, k.ai_as_ai]]} />

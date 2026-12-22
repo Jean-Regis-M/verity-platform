@@ -36,9 +36,9 @@ export default function Landing() {
 
       <dl className="mt-14 border-t border-line">
         {TOOLS.map(([to, name, text]) => (
-          <div key={to} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[15rem_1fr] sm:gap-6">
+          <div key={to} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-6">
             <dt><Link to={to} className="font-serif text-xl font-semibold text-accent hover:underline">{name}</Link></dt>
-            <dd className="text-muted">{text}</dd>
+            <dd className="break-words text-muted">{text}</dd>
           </div>
         ))}
       </dl>

@@ -1,5 +1,6 @@
 import { FileDown, FileSearch, FileUp, Printer } from 'lucide-react'
 import { useRef, useState, type DragEvent } from 'react'
+import { Metrics } from '../components/Metrics'
 import { Revision } from '../components/Revision'
 import { Versions } from '../components/Versions'
 import { Badge, Button, Card, Empty, Notice, PageTitle, Stat, type Tone } from '../components/ui'
@@ -169,6 +170,8 @@ export default function PaperPage() {
               <ul className="mt-1 list-disc pl-5">{analysis.unprocessed.map((u) => <li key={u}>{u}</li>)}</ul>
             </Notice>
           )}
+
+          <Metrics key={analysis.reportId} paper={paper} analysis={analysis} grammar={ran.grammar} reviewed={reviewed} />
 
           <Card className="flex flex-wrap items-center gap-2">
             <div className="mr-auto">

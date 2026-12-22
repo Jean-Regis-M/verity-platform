@@ -7,6 +7,7 @@ the caller (and ultimately the writer) decides which edits to accept.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, insort
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass
@@ -401,8 +402,11 @@ def propose(text: str, *, goal: str = "clarity", level: str = "moderate",
     ]
     candidates = _merge_capitalising(candidates)
     chosen: list[Edit] = []
+    spans: list[tuple[int, int]] = []  # of the chosen edits, sorted: they never overlap, so only one neighbour can collide
     for edit in candidates:  # rule order is priority order
-        if not any(edit.start < c.end and edit.end > c.start for c in chosen):
+        i = bisect_left(spans, (edit.end,))
+        if i == 0 or spans[i - 1][1] <= edit.start:
+            insort(spans, (edit.start, edit.end))
             chosen.append(edit)
     chosen.sort(key=lambda e: e.start)
     for number, edit in enumerate(chosen):

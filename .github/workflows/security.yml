@@ -1,0 +1,90 @@
+# Security checks on every push and pull request. Severity policy: docs/validation/SECURITY_ASSESSMENT.md.
+# Dependency audits for the API (pip-audit) and web app (npm audit) also run in ci.yml.
+name: Security
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1' # new advisories appear without a code change
+permissions:
+  contents: read
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      # --redact keeps any found secret out of the log and the report. Any finding fails.
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git --redact --report-format sarif --report-path /repo/gitleaks.sarif /repo
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: gitleaks, path: gitleaks.sarif }
+
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: pip install bandit==1.9.4 semgrep==1.190.0
+      # everything is reported; high severity (bandit) and ERROR (semgrep) fail
+      - run: bandit -r services/api evaluation -f json -o bandit.json --exit-zero
+      - run: bandit -r services/api evaluation -lll
+      - run: semgrep scan --metrics=off --config p/python --config p/javascript --config p/react --config p/dockerfile --json-output=semgrep.json --severity ERROR --error
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: static-analysis, path: '*.json' }
+
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: github/codeql-action/init@v4
+        with: { languages: '${{ matrix.language }}' }
+      - uses: github/codeql-action/analyze@v4
+
+  dependencies-and-container:
+    runs-on: ubuntu-latest
+    env:
+      TRIVY: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 # 0.77.0
+    steps:
+      - uses: actions/checkout@v5
+      # report only: OSV has no severity threshold, and the blocking audits are pip-audit, npm audit and Trivy
+      - run: docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:v2.8.1 scan source -r /src --format json > osv.json
+        continue-on-error: true
+      - run: docker build -f infra/docker/Dockerfile.api -t verity-api .
+      - name: Dockerfile and compose configuration (high and critical fail)
+        run: docker run --rm -v "$PWD:/src" $TRIVY config --severity HIGH,CRITICAL --exit-code 1 /src
+      - name: Container image (fixable high and critical fail)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/out" $TRIVY image --format json --output /out/trivy-image.json verity-api
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock $TRIVY image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 verity-api
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: dependency-reports, path: '*.json' }
+
+  dynamic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: pip install -r services/api/requirements.txt pytest
+      - run: pytest -q tests/security
+      - name: Start a local API with synthetic settings
+        run: |
+          docker build -f infra/docker/Dockerfile.api -t verity-api .
+          docker run -d --network host --name api -e RATE_LIMIT_PER_MINUTE=100000 -e ADMIN_TOKEN=ci-only-token verity-api
+          for i in $(seq 1 30); do curl -fs localhost:7860/health && break; sleep 2; done
+          mkdir -p zap && chmod 777 zap
+      # -I: warnings are reported but only FAIL-level rules fail the job
+      - run: docker run --rm --network host -v "$PWD/zap:/zap/wrk" ghcr.io/zaproxy/zaproxy:2.17.1 zap-api-scan.py -t http://localhost:7860/openapi.json -f openapi -I -J zap-api.json -r zap-api.html
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: zap, path: zap }

@@ -16,6 +16,10 @@ EXPAND_NOTE = (
 )
 
 
+# every offered edit is validated, so their number bounds the work one request can ask for
+MAX_EDITS = 1000
+
+
 def rewrite(text: str, *, goal: str = "clarity", level: str = "moderate",
             terminology: list[str] | None = None) -> dict:
     notes: list[str] = []
@@ -23,6 +27,10 @@ def rewrite(text: str, *, goal: str = "clarity", level: str = "moderate",
         notes.append(EXPAND_NOTE)
         goal = "fluency"
     edits, protected = rules.propose(text, goal=goal, level=level, terminology=terminology)
+
+    if len(edits) > MAX_EDITS:
+        notes.append(f"Only the first {MAX_EDITS} of {len(edits)} possible changes are offered. Rewrite the text in smaller parts for the rest.")
+        edits = edits[:MAX_EDITS]
 
     safe, withheld = [], []
     for edit in edits:
