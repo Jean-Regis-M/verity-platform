@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import re
+import sys
 import time
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
@@ -57,11 +58,15 @@ def jats(xml: bytes) -> list[dict]:
 received = 0
 
 
+class LimitReached(Exception):
+    pass
+
+
 def count(size: int) -> None:
     global received
     received += size
     if received > MAX_TOTAL:
-        raise SystemExit(f"stopped: {received} bytes received, over the {MAX_TOTAL} byte limit")
+        raise LimitReached(f"stopped: {received} bytes received, over the {MAX_TOTAL} byte limit")
 
 
 def cached(identifier: str) -> dict | None:
@@ -127,6 +132,9 @@ def theses(client: httpx.Client, python_pdf) -> list[dict]:
             if len(data) > MAX_PDF or not data.startswith(b"%PDF"):
                 continue
             text = python_pdf(io.BytesIO(bytes(data)))
+        except LimitReached as reached:
+            print(reached)
+            break
         except Exception as error:  # one unreadable thesis must not stop the run
             print("skipped", item["halId_s"], type(error).__name__)
             continue
@@ -153,6 +161,10 @@ def main() -> None:
         documents = papers(client)
         print("papers", len(documents), flush=True)
         documents += theses(client, pdf_text)
+    write_manifest(documents)
+
+
+def write_manifest(documents: list[dict]) -> None:
     manifest = []
     for d in documents:
         text = "\n\n".join(s["text"] for s in d["sections"])
@@ -163,4 +175,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--manifest-only" in sys.argv:  # describe what is already downloaded; no network
+        write_manifest([json.loads(p.read_text(encoding="utf-8")) for p in sorted(CACHE.glob("*.json"))])
+    else:
+        main()

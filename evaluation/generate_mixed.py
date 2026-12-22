@@ -24,6 +24,7 @@ CACHE = ROOT / "evaluation" / ".cache"
 OUT = CACHE / "fulltext_mixed.jsonl"
 MODELS = ("HuggingFaceTB/SmolLM2-360M-Instruct", "Qwen/Qwen2.5-0.5B-Instruct")
 PER_MODEL, SEED = 20, 20261222
+HUB = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub"
 
 
 def sources() -> list[dict]:
@@ -45,8 +46,10 @@ def main() -> None:
     assert len(rows) >= PER_MODEL * len(MODELS), f"only {len(rows)} usable papers"
     with OUT.open("w", encoding="utf-8") as handle:
         for index, name in enumerate(MODELS):
-            tokenizer = AutoTokenizer.from_pretrained(name)
-            model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32).eval()
+            # load the snapshot directory itself: a cache made by another tool may lack the refs/main pointer
+            folder = next((HUB / f"models--{name.replace('/', '--')}" / "snapshots").iterdir())
+            tokenizer = AutoTokenizer.from_pretrained(folder)
+            model = AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float32).eval()
 
             def ask(prompt: str, tokenizer=tokenizer, model=model) -> str:
                 chat = tokenizer.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
