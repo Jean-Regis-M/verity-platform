@@ -137,7 +137,7 @@ test('text at 200% stays on screen, and reduced motion stops animation', async (
 })
 
 test('moving to another page announces it through the heading and title', async ({ page }) => {
-  await page.goto('/#/')
+  await page.goto('#/')
   await page.getByRole('link', { name: 'Research paper analyzer' }).first().click()
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
   await expect(page).toHaveTitle(/Research paper.*Verity/)
