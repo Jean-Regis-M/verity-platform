@@ -13,7 +13,7 @@ jobs:
     if: github.event.schedule != '41 4 1 * *'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
       - run: pip install -r services/api/requirements.txt
@@ -29,7 +29,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 4 1 * *'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
       - run: pip install -r services/api/requirements.txt -r evaluation/requirements.txt
