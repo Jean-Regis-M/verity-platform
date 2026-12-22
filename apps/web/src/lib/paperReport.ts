@@ -4,7 +4,7 @@ import type { DoiCheck } from './citations'
 import type { Paper } from './paper'
 import type { Report } from './report'
 
-export function paperReport(paper: Paper, a: Analysis, dois: DoiCheck[] = [], reviewed = new Set<string>()): Report {
+export function paperReport(paper: Pick<Paper, 'name' | 'format' | 'sections' | 'words' | 'notes' | 'blocks' | 'latex'>, a: Analysis, dois: DoiCheck[] = [], reviewed = new Set<string>()): Report {
   const count = (category: string) => a.findings.filter((f) => f.category === category).length
   const s = a.similarity
   const analysed = a.sections.filter((x) => x.status === 'analysed').length

@@ -1,6 +1,7 @@
 import { FileDown, FileSearch, FileUp, Printer } from 'lucide-react'
 import { useRef, useState, type DragEvent } from 'react'
 import { Revision } from '../components/Revision'
+import { Versions } from '../components/Versions'
 import { Badge, Button, Card, Empty, Notice, PageTitle, Stat, type Tone } from '../components/ui'
 import { analysePaper, type Analysis, type PaperFinding } from '../lib/analyze'
 import { verifyDois, type DoiCheck } from '../lib/citations'
@@ -16,6 +17,7 @@ export default function PaperPage() {
   const [analysis, setAnalysis] = useState<Analysis>()
   const [pasted, setPasted] = useState('')
   const [options, setOptions] = useState({ similarity: true, live: false, grammar: true })
+  const [ran, setRan] = useState(options)
   const [progress, setProgress] = useState<{ step: string; done: number; total: number }>()
   const [error, setError] = useState('')
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('all')
@@ -62,6 +64,7 @@ export default function PaperPage() {
     setAnalysis(undefined)
     setReviewed(new Set())
     try {
+      setRan(options)
       setAnalysis(await analysePaper(paper, options, controller.signal, (step, done, total) => setProgress({ step, done, total })))
     } catch (e) {
       setError(controller.signal.aborted ? 'Analysis cancelled.' : (e as Error).message)
@@ -146,6 +149,10 @@ export default function PaperPage() {
       )}
 
       {paper && <div className="mb-4"><Revision key={paper.name + paper.words} paper={paper} /></div>}
+
+      <div className="mb-4 empty:hidden">
+        <Versions paper={paper} analysis={analysis} options={ran} />
+      </div>
 
       {analysis && paper && (
         <div className="space-y-4" data-testid="paper-results">

@@ -1,3 +1,4 @@
+import { deleteAllVersions } from '../lib/versions'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button, Card, Empty, Notice, PageTitle, Stat } from '../components/ui'
@@ -116,8 +117,9 @@ export function SettingsPage({ theme, toggleTheme }: { theme: string; toggleThem
           <input type="checkbox" checked={store.settings.liveSearch} onChange={(e) => store.setSettings({ ...store.settings, liveSearch: e.target.checked })} />
         </label>
         <div className={row}>
-          <span><strong className="block text-sm">Delete everything stored in this browser</strong><span className="text-sm text-muted">Draft, history, profile and settings.</span></span>
-          <Button onClick={() => {
+          <span><strong className="block text-sm">Delete everything stored in this browser</strong><span className="text-sm text-muted">Draft, history, saved versions, profile and settings.</span></span>
+          <Button onClick={async () => {
+            await deleteAllVersions().catch(() => {})
             store.replaceHtml('')
             store.setProfile(null)
             store.setSources([])

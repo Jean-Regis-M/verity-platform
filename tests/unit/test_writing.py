@@ -139,3 +139,12 @@ def test_a_word_ending_in_an_is_not_read_as_an_article():
     for text in ("The librarian is able to help.", "A human is able to judge this.", "The plan is able to work."):
         revised = rewrite(text, goal="clarity", level="moderate")["revised"]
         assert revised == text.replace("is able to", "can")
+
+
+def test_wordy_phrases_are_findings_but_quoted_ones_are_not():
+    from verity.writing.analyze import findings
+
+    text = 'The sensor works in order to help. She wrote "in order to" on the board.'
+    wordy = [f for f in findings(text) if f["kind"] == "wordiness"]
+    assert [f["passage"] for f in wordy] == ["in order to"]
+    assert "to" in wordy[0]["suggestion"]

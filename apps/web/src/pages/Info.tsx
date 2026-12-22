@@ -24,7 +24,7 @@ export function Privacy() {
     <div className="max-w-3xl">
       <PageTitle title="Privacy">What stays on your device, what is sent, and to whom.</PageTitle>
       <Section title="Stays in your browser">
-        <p>Your draft, saved versions, writing profile and settings (local storage). Grammar and spelling checks. File parsing. The optional language, meaning and rewriting models, which are downloaded from Hugging Face and run on your device.</p>
+        <p>Your draft, saved versions, writing profile and settings (local storage). Versions of research papers that you choose to save, with their text and results (IndexedDB), until you delete them. Grammar and spelling checks. File parsing. The optional language, meaning and rewriting models, which are downloaded from Hugging Face and run on your device.</p>
       </Section>
       <Section title="Sent to the VERITY server">
         <p>The text you submit for style analysis, rewriting, originality checks, comparison or AI analysis, plus any reference texts you attach. It is processed in memory and is not written to disk, logged or used for training. Background job results, if used, are held in memory for at most 15 minutes.</p>

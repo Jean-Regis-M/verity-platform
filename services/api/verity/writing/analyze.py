@@ -14,6 +14,7 @@ from collections import Counter
 from ..text import STOPWORDS, paragraphs, sentences, syllables, words
 from . import lexicon
 from .protect import find_protected, overlaps
+from .rules import wordiness
 
 
 def readability(text: str) -> dict:
@@ -99,6 +100,15 @@ def findings(text: str) -> list[dict]:
                         "This sentence repeats most of an earlier one.",
                         f"Keep one. Earlier sentence: “{sents[j].text[:120]}”", "warning"))
                     break
+
+    # the same wordy phrases the rewriter shortens, so that fixing one shows up as progress
+    for edit in wordiness(text):
+        if not overlaps(edit.start, edit.end, protected):
+            phrase = text[edit.start : edit.end]
+            out.append(_finding(
+                text, edit.start, edit.end, "wordiness",
+                f"“{phrase}” is longer than it needs to be.",
+                f"Write “{edit.replacement}”." if edit.replacement else "Remove it."))
 
     lowered = text.lower().replace("’", "'")
     for phrase in lexicon.IMPORTANCE_CLAIMS:

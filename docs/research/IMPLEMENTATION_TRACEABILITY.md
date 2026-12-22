@@ -8,6 +8,7 @@
 | Rewrite only prose in LaTeX and prove protected syntax is unchanged | Requirement | `lib/latex.ts` | `lib/paper.test.ts`, `e2e/research.spec.ts` |
 | Claims are quoted from the paper, never generated | Requirement: no invented contributions | `lib/ledger.ts` | `lib/paper.test.ts` |
 | Hide grammar alerts that are very likely false (names, identifiers, tables, PDF layout) and say how many | On one paper the checker raised 523 alerts, mostly on technical names and layout; 48 after filtering. Not a measured precision: real errors can be hidden | `lib/noise.ts` | `lib/noise.test.ts` |
+| A verdict on a revision uses only checks that ran the same way on both versions; the AI signal never counts | Requirement; detector signals are not evidence of authorship | `lib/compare.ts`, `lib/versions.ts` | `lib/compare.test.ts`, `e2e/verification.spec.ts` |
 
 ## What is not built, and why
 

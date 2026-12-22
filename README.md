@@ -53,12 +53,14 @@ PDF. Improved text can be copied with one button.
 - **Revision with a preservation lock**: a change that would alter a number, citation, negation, degree of certainty, cause, scope, comparison or name is blocked. You accept or reject the rest.
 - **LaTeX stays intact**: maths, citations, labels, references and commands are byte-identical after revision.
 - Reports in PDF, Word, web page, JSON and CSV.
+- **Revision verification**: save a version in your browser, upload the revision, and get a verdict (verified, partial, none, regression or inconclusive) with what was resolved, what is still open, and anything that was lost. Deleting text or rewording a matched passage without citing it does not earn a verified result.
 
 The limits are listed in [docs/research/IMPLEMENTATION_TRACEABILITY.md](docs/research/IMPLEMENTATION_TRACEABILITY.md): the ledger does not understand a paper, LaTeX is not compiled, and scanned PDFs are not read.
 
 ![Research paper analyzer](docs/screenshots/paper-analyzer.png)
 ![Revision with the preservation lock](docs/screenshots/revision.png)
 ![LaTeX workspace](docs/screenshots/latex-workspace.png)
+![Revision verification](docs/screenshots/revision-verification.png)
 
 ### Writing tools
 
