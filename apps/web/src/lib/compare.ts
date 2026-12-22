@@ -4,7 +4,7 @@
  * reported but never counts: a changed model output says nothing about who wrote the text.
  */
 import type { PaperFinding } from './analyze'
-import { describeViolations, protectedChanges } from './preservation'
+import { describeViolations, protectedChanges, wordingToCheck } from './preservation'
 import type { Version } from './versions'
 
 export type Status = 'Verified improvement' | 'Partial improvement' | 'No material improvement detected' | 'Regression detected' | 'Inconclusive'
@@ -28,6 +28,7 @@ export interface Comparison {
   findings: { resolved: PaperFinding[]; removed: PaperFinding[]; remaining: PaperFinding[]; introduced: PaperFinding[] }
   concerns: string[]
   meaning: { where: string; before: string; after: string; changes: string }[]
+  wording: { where: string; before: string; after: string; changes: string }[]
   sections: { title: string; before: number; after: number; signal: string }[]
   paragraphs: { unchanged: number; revised: number; removed: number; added: number }
   notes: string[]
@@ -168,7 +169,11 @@ export function compareVersions(a: Version, b: Version): Comparison {
   if (reworded.length)
     concerns.push(`${reworded.length} matching passage(s) were reworded without adding a citation or quotation. Changing the wording does not give the source its credit.`)
 
+  const newCitations = introduced.filter((f) => f.category === 'citation' && f.evidence !== 'missing DOI')
+  if (newCitations.length) concerns.push(`New citation problems: ${short(newCitations.map((f) => f.explanation))}`)
+
   const meaning: Comparison['meaning'] = []
+  const wording: Comparison['wording'] = []
   let unchanged = 0
   let revised = 0
   for (const block of a.paper.blocks) {
@@ -181,6 +186,10 @@ export function compareVersions(a: Version, b: Version): Comparison {
     revised++
     const changes = protectedChanges(block.text, next.text)
     if (changes.length) meaning.push({ where: next.where, before: block.text, after: next.text, changes: describeViolations(changes) })
+    else {
+      const check = wordingToCheck(block.text, next.text)
+      if (check) wording.push({ where: next.where, before: block.text, after: next.text, changes: check })
+    }
   }
   const paragraphs = { unchanged, revised, removed: a.paper.blocks.length - unchanged - revised, added: b.paper.blocks.length - unchanged - revised }
 
@@ -219,15 +228,18 @@ export function compareVersions(a: Version, b: Version): Comparison {
     ].filter(Boolean) as string[]
     status = limits.length ? 'Partial improvement' : 'Verified improvement'
     reasons.push(`Better: ${better.map((m) => m.name.toLowerCase()).join(', ')}.`, ...limits.map((l) => `${l[0].toUpperCase()}${l.slice(1)}.`))
-  } else if (worse.length) {
+  } else if (worse.length || concerns.length || meaning.length) {
+    // nothing got better, and something was lost or now says something else
     status = 'Regression detected'
-    reasons.push(`Worse: ${worse.map((m) => m.name.toLowerCase()).join(', ')}.`)
+    if (worse.length) reasons.push(`Worse: ${worse.map((m) => m.name.toLowerCase()).join(', ')}.`)
+    if (concerns.length) reasons.push('Some content needs your check.')
+    if (meaning.length) reasons.push('Some paragraphs changed what they claim. If you meant to change them, this is expected.')
   } else if (incomplete) {
     status = 'Inconclusive'
     reasons.push('Part of the analysis did not finish. Run it again.')
   } else {
     status = 'No material improvement detected'
-    reasons.push('The measured checks did not change enough to matter.', ...(concerns.length ? ['Some content needs your check.'] : []))
+    reasons.push('The measured checks did not change enough to matter.')
   }
-  return { status, reasons, overlap, identical, measures, findings: { resolved: fixed, removed, remaining, introduced }, concerns, meaning, sections, paragraphs, notes }
+  return { status, reasons, overlap, identical, measures, findings: { resolved: fixed, removed, remaining, introduced }, concerns, meaning, wording, sections, paragraphs, notes }
 }

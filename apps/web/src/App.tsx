@@ -1,5 +1,5 @@
 import {
-  BookOpen, Code, FileSearch, FlaskConical, Gauge, GitCompare, GraduationCap, History, Menu, Microscope, Moon, PenLine, Settings, ShieldCheck, Shuffle, Sigma,
+  BookOpen, ClipboardCheck, Code, FileSearch, FlaskConical, Gauge, GitCompare, GraduationCap, History, Menu, Microscope, Moon, PenLine, Radar, Settings, ShieldCheck, Shuffle, Sigma,
   Sparkles, Sun, UserRound, X,
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
@@ -13,6 +13,8 @@ const Humanize = lazy(() => import('./pages/Humanize'))
 const Originality = lazy(() => import('./pages/Originality'))
 const Analysis = lazy(() => import('./pages/Analysis'))
 const Compare = lazy(() => import('./pages/Compare'))
+const Studio = lazy(() => import('./pages/Studio'))
+const ValidationPage = lazy(() => import('./pages/Validation'))
 const PaperPage = lazy(() => import('./pages/Paper'))
 const LatexPage = lazy(() => import('./pages/Latex'))
 const manage = () => import('./pages/Manage')
@@ -44,7 +46,9 @@ const NAV = [
     ['/settings', 'Settings', Settings],
   ]],
   ['About', [
+    ['/studio', 'Intelligence studio', Radar],
     ['/methodology', 'Methodology', FlaskConical],
+    ['/validation', 'Validation', ClipboardCheck],
     ['/privacy', 'Privacy', ShieldCheck],
     ['/docs', 'Documentation', BookOpen],
   ]],
@@ -113,12 +117,14 @@ function Shell() {
               <Route path="/originality" element={<Originality />} />
               <Route path="/analysis" element={<Analysis />} />
               <Route path="/compare" element={<Compare />} />
+              <Route path="/studio" element={<Studio />} />
               <Route path="/paper" element={<PaperPage />} />
               <Route path="/latex" element={<LatexPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/history" element={<HistoryPage />} />
               <Route path="/settings" element={<SettingsPage theme={theme} toggleTheme={toggleTheme} />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/validation" element={<ValidationPage />} />
               <Route path="/methodology" element={<Methodology />} />
               <Route path="/docs" element={<Docs />} />
               <Route path="*" element={<p>Page not found. <Link className="text-accent underline" to="/">Home</Link></p>} />

@@ -1,0 +1,674 @@
+{
+ "run": "2026-12-22",
+ "software": "2026.12.3",
+ "detector_model": "verity-detect-2026.12.22",
+ "phases": [
+  {
+   "id": 0,
+   "name": "Environment and reproducibility"
+  },
+  {
+   "id": 1,
+   "name": "Static and architecture"
+  },
+  {
+   "id": 2,
+   "name": "Unit tests"
+  },
+  {
+   "id": 3,
+   "name": "Document ingestion"
+  },
+  {
+   "id": 4,
+   "name": "Detector baseline"
+  },
+  {
+   "id": 5,
+   "name": "Academic calibration"
+  },
+  {
+   "id": 6,
+   "name": "Adversarial and shift"
+  },
+  {
+   "id": 7,
+   "name": "Similarity"
+  },
+  {
+   "id": 8,
+   "name": "Meaning preservation"
+  },
+  {
+   "id": 9,
+   "name": "Revision verification"
+  },
+  {
+   "id": 10,
+   "name": "End to end"
+  },
+  {
+   "id": 11,
+   "name": "Performance and load"
+  },
+  {
+   "id": 12,
+   "name": "Security and privacy"
+  },
+  {
+   "id": 13,
+   "name": "Frontend and usability"
+  },
+  {
+   "id": 14,
+   "name": "Release qualification"
+  }
+ ],
+ "tests": [
+  {
+   "id": "P0-01",
+   "phase": 0,
+   "description": "Toolchain recorded and pinned by lock files",
+   "input": "Local machine",
+   "expected": "Versions known",
+   "actual": "Python 3.12.10, Node 26.13.0, npm 11.20.0, 8 logical CPUs, 28 GB free disk. CI builds from the same lock files.",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P0-02",
+   "phase": 0,
+   "description": "Detector evaluation can be rerun",
+   "input": "evaluation/academic_validation.py",
+   "expected": "Runs from public data with a fixed seed",
+   "actual": "Ran once end to end; nothing retrained. The downloaded text is cached and not committed, and the public dataset server could change.",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P0-03",
+   "phase": 0,
+   "description": "GPU training environment",
+   "input": "Local machine",
+   "expected": "Available if retraining is needed",
+   "actual": "No GPU. No model was trained or fine-tuned in this round.",
+   "status": "Not applicable",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P1-01",
+   "phase": 1,
+   "description": "Python lint",
+   "input": "ruff check .",
+   "expected": "No errors",
+   "actual": "5 errors in the new evaluation script on first run",
+   "status": "Passed",
+   "correction": "Import order and a loop-variable closure fixed",
+   "retest": "No errors"
+  },
+  {
+   "id": "P1-02",
+   "phase": 1,
+   "description": "Type check",
+   "input": "tsc -b",
+   "expected": "No errors",
+   "actual": "No errors",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P1-03",
+   "phase": 1,
+   "description": "Dependency audit, web",
+   "input": "npm audit",
+   "expected": "No high or critical findings",
+   "actual": "0 vulnerabilities",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P1-04",
+   "phase": 1,
+   "description": "Dependency audit, Python",
+   "input": "pip-audit in CI",
+   "expected": "No known vulnerabilities",
+   "actual": "Passed in the latest CI run; not installed locally",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P1-05",
+   "phase": 1,
+   "description": "No committed secrets",
+   "input": "git grep for key patterns",
+   "expected": "No matches",
+   "actual": "No matches. Pattern search only, not a full secret scanner.",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P2-01",
+   "phase": 2,
+   "description": "Python unit and integration tests",
+   "input": "pytest",
+   "expected": "All pass",
+   "actual": "78 passed",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P2-02",
+   "phase": 2,
+   "description": "Web unit tests",
+   "input": "vitest",
+   "expected": "All pass",
+   "actual": "95 passed",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P2-03",
+   "phase": 2,
+   "description": "Calibration metrics and methods",
+   "input": "tests/unit/test_calibration.py",
+   "expected": "Known answers reproduced",
+   "actual": "6 cases pass locally; skipped in CI, which does not install scikit-learn",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P2-04",
+   "phase": 2,
+   "description": "Line coverage measurement",
+   "input": "pytest-cov",
+   "expected": "Coverage figure",
+   "actual": "No coverage tool is installed, so coverage is unmeasured",
+   "status": "Not tested",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P3-01",
+   "phase": 3,
+   "description": "Text kept from a Word file",
+   "input": "Headings, Unicode, four languages, table, caption, footnote, reference",
+   "expected": "At least 90% of words per part",
+   "actual": "100% of words in each of 8 parts",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P3-02",
+   "phase": 3,
+   "description": "Text kept from a PDF file",
+   "input": "The same parts, two columns",
+   "expected": "At least 90% of words per part",
+   "actual": "100% of words in each of 8 parts (one generated PDF; real layouts vary)",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P3-03",
+   "phase": 3,
+   "description": "Scanned page is reported",
+   "input": "Image-only PDF",
+   "expected": "A message, no empty analysis",
+   "actual": "Message shown",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P3-04",
+   "phase": 3,
+   "description": "Damaged, empty and unsupported files",
+   "input": "Five broken files",
+   "expected": "Explained; page keeps working",
+   "actual": "Explained",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P3-05",
+   "phase": 3,
+   "description": "Equations from PDF",
+   "input": "PDF with mathematics",
+   "expected": "Structure kept",
+   "actual": "PDF text layers do not keep equation structure; only LaTeX input does",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P3-06",
+   "phase": 3,
+   "description": "Text in scanned pages",
+   "input": "OCR",
+   "expected": "Recognised",
+   "actual": "VERITY has no OCR",
+   "status": "Not applicable",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P4-01",
+   "phase": 4,
+   "description": "Baseline on research abstracts",
+   "input": "250 human, 293 machine, held out",
+   "expected": "Recorded metrics",
+   "actual": "Recorded: ROC-AUC 0.83 with browser model, 0.80 without",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P4-02",
+   "phase": 4,
+   "description": "Baseline on other academic document types",
+   "input": "Essays, theses, full papers, methods sections",
+   "expected": "Recorded metrics",
+   "actual": "No licensed, provenance-documented dataset was assembled",
+   "status": "Blocked",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P5-01",
+   "phase": 5,
+   "description": "Calibration methods compared",
+   "input": "Temperature, Platt, isotonic, none",
+   "expected": "Choice made without the test half",
+   "actual": "Platt chosen by cross-validation on the calibration half",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P5-02",
+   "phase": 5,
+   "description": "C1 false positives at elevated on human abstracts",
+   "input": "250 human",
+   "expected": "Upper bound at most 5%",
+   "actual": "0 flagged, upper bound 1.5%",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P5-03",
+   "phase": 5,
+   "description": "C2 calibration error",
+   "input": "Test half",
+   "expected": "At most 0.05",
+   "actual": "0.104 with browser model, 0.051 without",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P5-04",
+   "phase": 5,
+   "description": "C3 separation",
+   "input": "Test half",
+   "expected": "ROC-AUC lower bound at least 0.90",
+   "actual": "0.797 with browser model, 0.765 without",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P5-05",
+   "phase": 5,
+   "description": "C4 detection at elevated",
+   "input": "293 machine",
+   "expected": "At least 50%",
+   "actual": "16.4% with browser model, 0% without",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P5-06",
+   "phase": 5,
+   "description": "C5 non-native essays",
+   "input": "88 TOEFL essays",
+   "expected": "Upper bound at most 5%",
+   "actual": "0 flagged elevated, upper bound 4.2%; 32% score 0.5 or more with the browser model",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P5-07",
+   "phase": 5,
+   "description": "C6 test sample size",
+   "input": "Test half",
+   "expected": "300 of each class",
+   "actual": "250 human",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P5-08",
+   "phase": 5,
+   "description": "C7 three academic document types",
+   "input": "Dataset",
+   "expected": "Three types, 200 human each",
+   "actual": "One type",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P6-01",
+   "phase": 6,
+   "description": "PDF-style line breaks",
+   "input": "150 test abstracts",
+   "expected": "Label stable",
+   "actual": "Label changed on 25% with browser model, 7% without. Paper uploads join lines before scoring; pasted text does not.",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P6-02",
+   "phase": 6,
+   "description": "Citations and formulae inserted",
+   "input": "150 test abstracts",
+   "expected": "Label stable",
+   "actual": "Label changed on 6 to 10%",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P6-03",
+   "phase": 6,
+   "description": "Curly quotation marks",
+   "input": "150 test abstracts",
+   "expected": "Label stable",
+   "actual": "No change",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P6-04",
+   "phase": 6,
+   "description": "AI-edited, translated and mixed-authorship text",
+   "input": "Verified mixed-origin samples",
+   "expected": "Measured behaviour",
+   "actual": "No dataset with documented provenance",
+   "status": "Blocked",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P6-05",
+   "phase": 6,
+   "description": "Unseen newer models and other languages",
+   "input": "New generators",
+   "expected": "Measured behaviour",
+   "actual": "Not tested; non-English text is declined",
+   "status": "Not tested",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P7-01",
+   "phase": 7,
+   "description": "Copied and lightly altered passages",
+   "input": "60 passages in 7 forms, 80-document corpus",
+   "expected": "Found and typed",
+   "actual": "All found; right type in 98 to 100%",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P7-02",
+   "phase": 7,
+   "description": "Restated passages",
+   "input": "8 hand-written restatements",
+   "expected": "Found",
+   "actual": "0 of 8 found",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P7-03",
+   "phase": 7,
+   "description": "Unrelated text and reference lists",
+   "input": "200 human abstracts, 30 reference entries",
+   "expected": "Not flagged",
+   "actual": "0 flagged",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P7-04",
+   "phase": 7,
+   "description": "Live public-source search coverage",
+   "input": "Open web",
+   "expected": "Recall measured",
+   "actual": "Cannot be measured: the searchable set is unknown and changes",
+   "status": "Blocked",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P8-01",
+   "phase": 8,
+   "description": "Browser check reports meaning changes",
+   "input": "28 changed, 12 harmless pairs",
+   "expected": "All changes reported, none wrongly blocked",
+   "actual": "First run missed 13 and wrongly blocked 1",
+   "status": "Passed",
+   "correction": "Added direction and sign words; verb agreement ignored; other replaced or moved words listed for reading",
+   "retest": "All 28 reported (3 only as wording to read), 0 blocked"
+  },
+  {
+   "id": "P8-02",
+   "phase": 8,
+   "description": "Server check reports meaning changes",
+   "input": "The same pairs",
+   "expected": "All changes reported",
+   "actual": "First run missed 20; now misses roles, method and population swapped",
+   "status": "Failed",
+   "correction": "Added claim-word and sign checks",
+   "retest": "3 of 28 still missed"
+  },
+  {
+   "id": "P9-01",
+   "phase": 9,
+   "description": "Controlled revisions",
+   "input": "Ten revision types",
+   "expected": "Verdict matches the expectation written beforehand",
+   "actual": "First valid run: 4 wrong (changed number, changed claim, new citation problem read as no change; claim change verified)",
+   "status": "Passed",
+   "correction": "Lost content or changed claims are now a regression; new citation problems are listed; each and every treated alike",
+   "retest": "All ten correct"
+  },
+  {
+   "id": "P9-02",
+   "phase": 9,
+   "description": "Controlled revisions, test setup",
+   "input": "The same cases",
+   "expected": "Setup matches the app",
+   "actual": "Helper omitted citation findings and two cases reused identical text",
+   "status": "Passed",
+   "correction": "Test setup corrected, expectations unchanged",
+   "retest": "Rerun before the code fix"
+  },
+  {
+   "id": "P10-01",
+   "phase": 10,
+   "description": "Complete journeys in a browser",
+   "input": "Playwright suite, local build",
+   "expected": "All pass",
+   "actual": "19 passed, 1 skipped (screenshot capture), local build with a local API",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P11-01",
+   "phase": 11,
+   "description": "Reading long documents",
+   "input": "2k, 20k, 100k words",
+   "expected": "No failure",
+   "actual": "Under 1 second each",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P11-02",
+   "phase": 11,
+   "description": "API under concurrency",
+   "input": "Local, 1000-word requests, up to 50 at once",
+   "expected": "All succeed",
+   "actual": "All succeeded on repeats. Similarity median 11 s at 50 at once. Peak memory 72 MB.",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P11-03",
+   "phase": 11,
+   "description": "Dropped connection under load",
+   "input": "First load run, 25 similarity requests",
+   "expected": "No errors",
+   "actual": "One connection error; not reproduced in 5 further runs; cause unknown",
+   "status": "Failed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P11-04",
+   "phase": 11,
+   "description": "Load on the deployed free tier",
+   "input": "Render",
+   "expected": "Measured capacity",
+   "actual": "Not load tested, to avoid abusing shared hosting",
+   "status": "Not tested",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P12-01",
+   "phase": 12,
+   "description": "Request limits, errors, logging, ingestion token, CORS",
+   "input": "tests/integration/test_api.py",
+   "expected": "All pass",
+   "actual": "12 tests pass",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P12-02",
+   "phase": 12,
+   "description": "Rate limit on the deployed API",
+   "input": "70 requests, then spoofed forwarding headers",
+   "expected": "429 after the limit; spoofing does not reset it",
+   "actual": "60 accepted, 10 refused; spoofed requests refused",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P12-03",
+   "phase": 12,
+   "description": "Markup in a document",
+   "input": "Script and image-error markup",
+   "expected": "Shown as text, never run",
+   "actual": "Shown as text",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P12-04",
+   "phase": 12,
+   "description": "Dynamic security scan",
+   "input": "HawkScan",
+   "expected": "No high findings",
+   "actual": "No StackHawk API key, so no scan ran",
+   "status": "Blocked",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P12-05",
+   "phase": 12,
+   "description": "Authentication and user isolation",
+   "input": "Accounts",
+   "expected": "Isolation verified",
+   "actual": "VERITY has no accounts and stores no documents on the server",
+   "status": "Not applicable",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P13-01",
+   "phase": 13,
+   "description": "Phone, tablet and desktop layout; named controls",
+   "input": "Every page at three widths",
+   "expected": "No sideways scroll or unnamed control",
+   "actual": "One unnamed file input on the Write page",
+   "status": "Passed",
+   "correction": "Added an accessible name",
+   "retest": "No problems found"
+  },
+  {
+   "id": "P13-02",
+   "phase": 13,
+   "description": "Keyboard reach",
+   "input": "Research paper page",
+   "expected": "Controls reachable by Tab",
+   "actual": "22 distinct stops",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P13-03",
+   "phase": 13,
+   "description": "Screen reader and contrast audit",
+   "input": "Manual or automated audit",
+   "expected": "No critical issues",
+   "actual": "Not run",
+   "status": "Not tested",
+   "correction": "",
+   "retest": ""
+  },
+  {
+   "id": "P14-01",
+   "phase": 14,
+   "description": "Release decision recorded",
+   "input": "This ledger",
+   "expected": "Each requirement classified",
+   "actual": "See RELEASE_READINESS_REPORT.md",
+   "status": "Passed",
+   "correction": "",
+   "retest": ""
+  }
+ ]
+}

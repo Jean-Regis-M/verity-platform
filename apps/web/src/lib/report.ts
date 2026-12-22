@@ -1,5 +1,6 @@
 /** Downloadable reports. One description of a report is rendered to Word, HTML or print (PDF). */
 import benchmarks from '../../../../data/benchmarks/detection_results.json'
+import { DETECTOR_STATUS, DETECTOR_STATUS_DETAIL, STRENGTH } from './detectorStatus'
 import type { DetectionResult, SimilarityResult } from './api'
 
 export interface Section {
@@ -27,7 +28,9 @@ export function detectionReport(result: DetectionResult & { text: string }, name
     facts: [
       ['Generated', stamp()],
       ['Words analysed', String(result.words)],
-      ['Ensemble signal (0 to 1)', a.score === null ? 'Not given' : a.score.toFixed(2)],
+      ['Model status', DETECTOR_STATUS],
+      ['Signal strength', STRENGTH[a.label] ?? 'Not assessed'],
+      ['Uncalibrated model score (0 to 1)', a.score === null ? 'Not given' : a.score.toFixed(2)],
       ['Disagreement between detectors', a.disagreement.toFixed(2)],
       ['Uncertainty', a.uncertainty],
       ['Model version', result.model_version],
@@ -36,6 +39,7 @@ export function detectionReport(result: DetectionResult & { text: string }, name
       {
         heading: 'How to read this',
         paragraphs: [
+          DETECTOR_STATUS_DETAIL,
           'This report gives statistical signals. It is not a probability that anyone used AI, and it is not proof of authorship or misconduct.',
           ...a.reasons,
         ],
@@ -43,7 +47,7 @@ export function detectionReport(result: DetectionResult & { text: string }, name
       {
         heading: 'Detectors',
         table: {
-          head: ['Detector', 'Calibrated signal', 'Raw score', 'Validation AUROC', 'Version'],
+          head: ['Detector', 'Uncalibrated score', 'Raw score', 'Validation AUROC', 'Version'],
           rows: result.detectors.map((d) => [
             names[d.name] ?? d.name,
             d.error || (d.calibrated?.toFixed(2) ?? ''),

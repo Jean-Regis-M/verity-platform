@@ -34,6 +34,11 @@ export function verificationReport(a: Version, b: Version, c: Comparison): Repor
         paragraphs: c.meaning.length ? undefined : ['No change to numbers, citations, negation, certainty, cause, scope, comparison or names was found. This is a word-level check, not proof that the meaning is the same.'],
         table: c.meaning.length ? { head: ['Where', 'What changed', 'Earlier', 'Later'], rows: c.meaning.map((m) => [m.where, m.changes, m.before, m.after]) } : undefined,
       },
+      {
+        heading: `Wording to read (${c.wording.length})`,
+        paragraphs: ['Words were replaced or moved without changing a protected claim. Only a reader can tell whether the meaning held.'],
+        table: c.wording.length ? { head: ['Where', 'What changed', 'Earlier', 'Later'], rows: c.wording.map((m) => [m.where, m.changes, m.before, m.after]) } : undefined,
+      },
       list('Resolved', c.findings.resolved),
       list('No longer present because the passage was removed', c.findings.removed),
       list('Still open', c.findings.remaining),

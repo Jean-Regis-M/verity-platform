@@ -8,6 +8,7 @@ import { verifyDois, type DoiCheck } from '../lib/citations'
 import { readPaper, readPasted, type Paper } from '../lib/paper'
 import { analysisJson, findingsCsv, paperReport, reportPdf } from '../lib/paperReport'
 import { download, printReport, reportDocx, reportHtml } from '../lib/report'
+import { DETECTOR_STATUS } from '../lib/detectorStatus'
 
 const TONE: Record<PaperFinding['severity'], Tone> = { high: 'bad', medium: 'warn', low: 'info' }
 const CATEGORIES = ['all', 'similarity', 'writing', 'grammar', 'citation'] as const
@@ -184,7 +185,7 @@ export default function PaperPage() {
 
           <Card>
             <h2 className="font-semibold">AI-associated writing signals by section</h2>
-            <p className="text-sm text-muted">Output of a writing-style model. It does not show who wrote a section.</p>
+            <p className="text-sm text-muted">{DETECTOR_STATUS}. Output of a writing-style model; it does not show who wrote a section. <a className="underline" href="#/validation">Test results</a></p>
             <div className="mt-2 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead><tr className="text-muted"><th className="py-1 pr-3 font-medium">Section</th><th className="pr-3 font-medium">Words</th><th className="pr-3 font-medium">Result</th><th className="font-medium">Why</th></tr></thead>

@@ -219,6 +219,22 @@ function Result({ comparison: c, get }: { comparison: Comparison; get: (format: 
         </details>
       )}
 
+      {c.wording.length > 0 && (
+        <details>
+          <summary className="cursor-pointer text-sm font-medium">Wording to read ({c.wording.length})</summary>
+          <p className="mt-1 text-sm text-muted">No protected claim changed here, but words were replaced or moved. Check that each still says what you meant.</p>
+          <ul className="mt-2 space-y-2">
+            {c.wording.slice(0, 50).map((m, i) => (
+              <li key={i} className="rounded-lg bg-sunken p-2 text-sm">
+                <p className="text-xs text-muted">{m.where}: {m.changes}</p>
+                <p className="mt-1 font-serif">{m.before}</p>
+                <p className="mt-1 font-serif">{m.after}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       {lists.map(([title, findings]) => (
         <details key={title}>
           <summary className="cursor-pointer text-sm font-medium">{title} ({findings.length})</summary>

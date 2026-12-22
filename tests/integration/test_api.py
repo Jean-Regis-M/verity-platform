@@ -28,6 +28,15 @@ def test_health_version_and_security_headers(client):
     assert "default-src 'none'" in response.headers["content-security-policy"]
 
 
+def test_intelligence_is_read_only_and_detection_names_no_generator(client):
+    data = client.get("/v1/intelligence").json()
+    assert data["registry"] and data["sources"] and data["readiness"]["stage"] in "ABCD"
+    assert client.post("/v1/intelligence", json={}).status_code == 405
+    result = client.post("/v1/ai-detection/check", json={"text": TEXT}).json()
+    assert result["attribution"]["status"] == "not-established"
+    assert result["readiness"]["statement"]
+
+
 def test_every_text_endpoint_works(client):
     assert client.post("/v1/grammar/check", json={"text": "a  b c"}).json()["suggestions"]
     assert client.post("/v1/writing/analyze", json={"text": TEXT}).json()["readability"]["words"] == 14

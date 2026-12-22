@@ -11,6 +11,7 @@ RUN pip install -r services/api/requirements.txt
 
 COPY services/api services/api
 COPY data/corpus data/corpus
+COPY data/benchmarks data/benchmarks
 # index the seed corpus at build time so cold starts stay short
 RUN mkdir -p var && python -c "from verity.api.main import build_corpus; print(build_corpus().stats())" \
     && useradd --uid 1000 --create-home verity && chown -R verity var

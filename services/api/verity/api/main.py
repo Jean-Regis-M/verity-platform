@@ -21,6 +21,8 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from .. import __version__
 from ..detection import ensemble
+from ..intelligence import monitor, registry
+from ..intelligence.readiness import readiness
 from ..similarity import engine as similarity
 from ..similarity import providers
 from ..similarity.corpus import Corpus, Source
@@ -236,7 +238,25 @@ def validate_revision(body: ValidateIn):
 @app.post("/v1/ai-detection/check")
 def detect(body: DetectIn, request: Request):
     _require_text(body.text)
-    return ensemble.analyse(body.text, body.browser_scores, request.app.state.model)
+    result = ensemble.analyse(body.text, body.browser_scores, request.app.state.model)
+    # no method for naming the generator has been validated, so none is named
+    result["attribution"] = {"status": "not-established", "statement": registry.UNKNOWN_ATTRIBUTION}
+    result["readiness"] = readiness()
+    return result
+
+
+@app.get("/v1/intelligence")
+def intelligence():
+    """Read-only. Review decisions are made with the monitor's command line, never over HTTP."""
+    state = monitor.load_state()
+    items = sorted(state["items"].values(), key=lambda i: i["retrieved_at"], reverse=True)
+    return {
+        "registry": [e.model_dump() for e in registry.load()],
+        "updates": items[:200],
+        "sources": [{"name": name, **health} for name, health in sorted(state["sources"].items())],
+        "metrics": monitor.metrics(state),
+        "readiness": readiness(),
+    }
 
 
 @app.post("/v1/similarity/check")

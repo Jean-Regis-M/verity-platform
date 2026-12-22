@@ -1,0 +1,124 @@
+{
+ "corpus": {
+  "documents": 80,
+  "collection": "Wikipedia",
+  "live_search": false
+ },
+ "note": "Recall holds only for sources in this corpus. Text from any other source cannot be found by this test.",
+ "cases": {
+  "exact, unattributed": {
+   "cases": 60,
+   "retrieval": {
+    "recall_at_1": 1.0,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.2,
+    "mrr": 1.0,
+    "ndcg_at_5": 1.0
+   },
+   "match_found": 1.0,
+   "right_type_when_found": 1.0,
+   "mean_localisation_iou": 0.993
+  },
+  "partial, unattributed": {
+   "cases": 60,
+   "retrieval": {
+    "recall_at_1": 1.0,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.2,
+    "mrr": 1.0,
+    "ndcg_at_5": 1.0
+   },
+   "match_found": 1.0,
+   "right_type_when_found": 1.0,
+   "mean_localisation_iou": 0.809
+  },
+  "near-duplicate (words substituted)": {
+   "cases": 60,
+   "retrieval": {
+    "recall_at_1": 0.983,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.2,
+    "mrr": 0.992,
+    "ndcg_at_5": 0.994
+   },
+   "match_found": 1.0,
+   "right_type_when_found": 1.0,
+   "mean_localisation_iou": 0.992
+  },
+  "quoted and cited": {
+   "cases": 60,
+   "retrieval": {
+    "recall_at_1": 1.0,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.2,
+    "mrr": 1.0,
+    "ndcg_at_5": 1.0
+   },
+   "match_found": 1.0,
+   "right_type_when_found": 0.983,
+   "mean_localisation_iou": 0.831
+  },
+  "quoted, not cited": {
+   "cases": 60,
+   "retrieval": {
+    "recall_at_1": 1.0,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.2,
+    "mrr": 1.0,
+    "ndcg_at_5": 1.0
+   },
+   "match_found": 1.0,
+   "right_type_when_found": 1.0,
+   "mean_localisation_iou": 0.878
+  },
+  "copied, cited, not quoted": {
+   "cases": 60,
+   "retrieval": {
+    "recall_at_1": 1.0,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.2,
+    "mrr": 1.0,
+    "ndcg_at_5": 1.0
+   },
+   "match_found": 1.0,
+   "right_type_when_found": 1.0,
+   "mean_localisation_iou": 0.967
+  },
+  "close paraphrase, cited": {
+   "cases": 60,
+   "retrieval": {
+    "recall_at_1": 0.983,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.2,
+    "mrr": 0.992,
+    "ndcg_at_5": 0.994
+   },
+   "match_found": 1.0,
+   "right_type_when_found": 1.0,
+   "mean_localisation_iou": 0.967
+  },
+  "restated in new words, unattributed": {
+   "cases": 8,
+   "retrieval": {
+    "recall_at_1": 0.5,
+    "recall_at_5": 0.75,
+    "precision_at_5": 0.15,
+    "mrr": 0.594,
+    "ndcg_at_5": 0.633
+   },
+   "match_found": 0.0,
+   "right_type_when_found": null,
+   "mean_localisation_iou": null
+  }
+ },
+ "bibliography": {
+  "cases": 30,
+  "wrongly_needing_attention": 0
+ },
+ "negatives": {
+  "cases": 200,
+  "with_any_match": 0,
+  "needing_attention": 0,
+  "what": "human research abstracts that were not copied from the corpus"
+ }
+}

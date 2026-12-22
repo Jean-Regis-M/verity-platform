@@ -122,6 +122,37 @@ export interface DetectionResult {
   datasets: string[]
   processing_ms: number
   limitations: string[]
+  attribution?: { status: string; statement: string }
+  readiness?: Readiness
+}
+export interface Readiness {
+  stage: string
+  calibrated_for_academic_writing: boolean
+  failed_criteria: string[]
+  statement: string
+}
+export interface Intelligence {
+  registry: {
+    key: string
+    kind: string
+    provider: string
+    public_name: string
+    model_id: string
+    category: string
+    status: string
+    license: string
+    revision: string
+    detection_evaluation: string
+    identifiers_observed: string[]
+    limitations: string[]
+    model_card_url: string
+    documentation_url: string
+    last_verified: string
+  }[]
+  updates: { id: string; kind: string; title: string; url: string; retrieved_at: string; status: string; detail: { gates?: { gate: string; result: string }[] } }[]
+  sources: { name: string; failures: number; last_success: string; error: string }[]
+  metrics: { runs: number; monitoring_success_rate: number | null; last_run: string; failing_sources: number; dead_letter_sources: number; pending: number }
+  readiness: Readiness
 }
 
 /** Convert the API's code-point offsets to JavaScript offsets, in place. */

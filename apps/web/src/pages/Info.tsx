@@ -59,7 +59,8 @@ export function Methodology() {
       <PageTitle title="Methodology and limitations">Every number on this page is read from the benchmark files in the repository, produced by the scripts in evaluation/.</PageTitle>
 
       <Section title="AI-text analysis">
-        <p>Three signals: a logistic regression over {22} writing-style features; the Fast-DetectGPT analytic discrepancy; and mean token log-likelihood, the last two using an int8 distilgpt2 in your browser. Each is calibrated on a validation split and combined with weights from its validation AUROC. When they disagree strongly the result is “inconclusive”.</p>
+        <p>Three signals: a logistic regression over {22} writing-style features; the Fast-DetectGPT analytic discrepancy; and mean token log-likelihood, the last two using an int8 distilgpt2 in your browser. Each score is fitted on a validation split of the public datasets below and combined with weights from its validation AUROC. When they disagree strongly the result is “inconclusive”.</p>
+        <p><strong>Status: experimental.</strong> These general-text results did not carry over to research abstracts, so the scores are not calibrated likelihoods for academic writing. <a className="underline" href="#/validation">See the academic test</a>.</p>
         <p>Data: HC3 (ChatGPT, 2023) and a random sample of RAID. Split by question or source id. Test set results, generated {detection.generated_at.slice(0, 10)}:</p>
         <Table head={head} rows={rows(detection.test as unknown as Record<string, M>)} />
         <h3 className="pt-2 font-semibold">By dataset</h3>

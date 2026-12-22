@@ -160,7 +160,8 @@ export function Editor({
           </button>
         ))}
         <span className="grow" />
-        <input ref={input} type="file" accept=".docx,.pdf,.txt,.md" className="sr-only" data-testid="file-input" tabIndex={-1} onChange={(e) => { void open(e.target.files?.[0]); e.target.value = '' }} />
+        <input ref={input} type="file" accept=".docx,.pdf,.txt,.md" className="sr-only" data-testid="file-input"
+          aria-label="Choose a document to open" tabIndex={-1} onChange={(e) => { void open(e.target.files?.[0]); e.target.value = '' }} />
         <Button variant="ghost" onClick={() => input.current?.click()}>
           <FileUp className="size-4" aria-hidden /> Open
         </Button>

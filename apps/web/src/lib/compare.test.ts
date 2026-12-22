@@ -17,7 +17,11 @@ async function version(paragraphs: string[], findings: [PaperFinding['category']
     started: '',
     modelVersions: [],
     sections: doc.sections.map((s) => ({ title: s.title, words: 0, sentences: 0, status: 'too short', signal: 'none', uncertainty: '', indicators: [], detectors: '' })),
-    findings: findings.map(([category, excerpt, block, explanation], i) => ({ id: `F${i}`, section: doc.sections[doc.blocks[block].section].title, where: '', blockId: doc.blocks[block].id, category, severity: 'low', excerpt, explanation: explanation ?? category, evidence: 'kind', action: '', confidence: '' })),
+    findings: [
+      ...findings.map(([category, excerpt, block, explanation], i): PaperFinding => ({ id: `F${i}`, section: doc.sections[doc.blocks[block].section].title, where: '', blockId: doc.blocks[block].id, category, severity: 'low', excerpt, explanation: explanation ?? category, evidence: 'kind', action: '', confidence: '' })),
+      // as analyze() does: every citation issue is also a finding
+      ...checkCitations(doc).issues.map((issue, i): PaperFinding => ({ id: `C${i}`, section: '', where: '', category: 'citation', severity: issue.severity, blockId: issue.blockId ?? '', excerpt: issue.detail, explanation: issue.detail, evidence: issue.kind, action: '', confidence: '' })),
+    ],
     citations: checkCitations(doc),
     similarity: { checked: true, live: false, matchedWords: 0, checkedWords: doc.words, sources: [], coverage: [] },
     limitations: [],
@@ -43,7 +47,7 @@ describe('revision verification', () => {
     const c = compareVersions(await version([A, B], [wordy]), await version([A, B], [wordy]))
     expect(c.identical).toBe(true)
     expect(c.status).toBe('No material improvement detected')
-    expect(c.findings.remaining).toHaveLength(1)
+    expect(c.findings.remaining.filter((f) => f.category === 'writing')).toHaveLength(1)
   })
 
   it('does not verify a gain that came from deleting the passage', async () => {
@@ -84,5 +88,60 @@ describe('revision verification', () => {
     const [x, y] = [await version([], [], {}, tex('y = 2x')), await version([], [], {}, tex('y = 3x'))]
     expect(x.fingerprint).not.toBe(y.fingerprint)
     expect(compareVersions(x, y).concerns.join(' ')).toContain('y = 2x')
+  })
+})
+
+// Phase 9: controlled revisions, expectations written before the first run
+describe('controlled revisions', () => {
+  const D = 'The sensors were placed before the first watering and every reading was positive in the shaded bed.'
+  const grammar: [PaperFinding['category'], string, number] = ['grammar', 'resuls', 1]
+  const typo = 'The resuls were stable across both beds during the whole of the spring season in our small study.'
+  const run = async (before: Parameters<typeof version>, after: Parameters<typeof version>) =>
+    compareVersions(await version(...before), await version(...after))
+
+  it('grammar correction', async () => {
+    const c = await run([[A, typo, C], [grammar]], [[A, typo.replace('resuls', 'results'), C]])
+    expect(c.status).toBe('Verified improvement')
+  })
+  it('citation correction', async () => {
+    const two = ['We follow earlier work [1] and [2].', A, 'References', '[1] A. Author, Rain, 2020. doi:10.1000/a']
+    const c = await run([two], [[...two, '[2] B. Writer, Soil, 2021. doi:10.1000/b']])
+    expect(c.status).toBe('Verified improvement')
+  })
+  it('reordered paragraphs alone', async () => {
+    const c = await run([[A, B, C]], [[C, A, B]])
+    expect(c.status).toBe('No material improvement detected')
+    expect(c.meaning).toEqual([])
+    expect(c.concerns).toEqual([])
+  })
+  it('meaning-preserving paraphrase alone', async () => {
+    const c = await run([[A, B, C]], [[A, B.replace('each evening', 'every evening'), C]])
+    expect(c.status).toBe('No material improvement detected')
+  })
+  it('intentional semantic change', async () => {
+    const c = await run([[A, D, C]], [[A, D.replace('before', 'after'), C]])
+    expect(c.status).toBe('Regression detected')
+    expect(c.meaning).toHaveLength(1)
+  })
+  it('introduced citation error', async () => {
+    const c = await run([[A, B, C]], [[A, B + ' See [9].', C, 'References', '[1] A. Author, Rain, 2020. doi:10.1000/a']])
+    expect(c.status).toBe('Regression detected')
+  })
+  it('introduced numerical error', async () => {
+    const c = await run([[A, B, C]], [[A, B, C.replace('12.5', '21.5')]])
+    expect(c.status).toBe('Regression detected')
+  })
+  it('new source overlap', async () => {
+    const c = await run([[A, B]], [[A, B, C], [], { similarity: { checked: true, live: false, matchedWords: 12, checkedWords: 40, sources: [], coverage: [] } }])
+    expect(c.status).toBe('Regression detected')
+  })
+  it('analysis that did not finish', async () => {
+    const c = await run([[A, B]], [[A, B, C], [], { unprocessed: ['Similarity check: no answer'] }])
+    expect(c.status).toBe('Inconclusive')
+  })
+  it('a real fix that also changes a claim is only partial', async () => {
+    const c = await run([[A, B, D], [wordy]], [[A, fixed, D.replace('positive', 'negative')]])
+    expect(c.status).toBe('Partial improvement')
+    expect(c.meaning).toHaveLength(1)
   })
 })

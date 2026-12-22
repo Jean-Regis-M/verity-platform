@@ -1,0 +1,7 @@
+{
+ "suite": "tests/fixtures/meaning_suite.json",
+ "recorded": "2026-12-22, before any fix",
+ "browser_lock": {"changed": 28, "missed": 13, "preserved": 12, "wrongly_blocked": 1,
+   "missed_cases": ["p value", "comparison reversed", "time order", "sign of relation", "significance", "hypothesis outcome", "variable role", "extremum", "inclusion", "roles swapped", "quantity of evidence", "method swapped", "population swapped"]},
+ "server_validate_fail_only": {"changed": 28, "missed": 20, "preserved": 12, "wrongly_blocked": 0}
+}

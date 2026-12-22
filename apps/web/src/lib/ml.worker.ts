@@ -4,6 +4,13 @@ import { curvature } from './stats'
 
 env.allowLocalModels = false
 
+// pinned: the calibration was measured on these exact files. services/api/verity/intelligence/sources.py lists the same values.
+const REVISION = {
+  'Xenova/distilgpt2': 'a41c10485c18a64b6606729b6a082330cbd8f49e',
+  'Xenova/all-MiniLM-L6-v2': '751bff37182d3f1213fa05d7196b954e230abad9',
+  'HuggingFaceTB/SmolLM2-360M-Instruct': 'a10cc1512eabd3dde888204e902eca88bddb4951',
+} as const
+
 const progress = (label: string) => (p: { status: string; file?: string; progress?: number }) => {
   if (p.status === 'progress' && p.file?.endsWith('.onnx')) self.postMessage({ progress: `${label} ${Math.round(p.progress ?? 0)}%` })
 }
@@ -17,9 +24,10 @@ function once<T>(key: string, load: () => Promise<T>): Promise<T> {
 
 const scorer = () =>
   once('lm', async () => ({
-    tokenizer: await AutoTokenizer.from_pretrained('Xenova/distilgpt2'),
+    tokenizer: await AutoTokenizer.from_pretrained('Xenova/distilgpt2', { revision: REVISION['Xenova/distilgpt2'] }),
     // the same int8 file the calibration in evaluation/train_detectors.py was fitted on
     model: await AutoModelForCausalLM.from_pretrained('Xenova/distilgpt2', {
+      revision: REVISION['Xenova/distilgpt2'],
       dtype: 'q8',
       model_file_name: 'decoder_model',
       progress_callback: progress('Downloading language model'),
@@ -28,12 +36,12 @@ const scorer = () =>
 
 const embedder = () =>
   once('embed', () =>
-    pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', { dtype: 'q8', progress_callback: progress('Downloading embedding model') }),
+    pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', { revision: REVISION['Xenova/all-MiniLM-L6-v2'], dtype: 'q8', progress_callback: progress('Downloading embedding model') }),
   )
 
 const generator = () =>
   once('gen', () =>
-    pipeline('text-generation', 'HuggingFaceTB/SmolLM2-360M-Instruct', { dtype: 'q8', progress_callback: progress('Downloading rewriting model') }),
+    pipeline('text-generation', 'HuggingFaceTB/SmolLM2-360M-Instruct', { revision: REVISION['HuggingFaceTB/SmolLM2-360M-Instruct'], dtype: 'q8', progress_callback: progress('Downloading rewriting model') }),
   )
 
 async function detect(text: string) {

@@ -1,0 +1,49 @@
+# Scheduled monitoring. It reads public metadata and queues review items.
+# Nothing is committed, deployed or promoted: download the artifact, review, approve locally.
+name: Intelligence
+on:
+  schedule:
+    - cron: '23 2 * * 2-7'   # daily: registered repositories and security advisories
+    - cron: '23 2 * * 1'     # weekly: new models, datasets, papers, documentation
+    - cron: '53 2 2 * *'     # monthly: weekly checks plus a report
+  workflow_dispatch:
+    inputs:
+      cadence: { type: choice, options: [daily, weekly, monthly], default: weekly }
+permissions:
+  contents: read
+concurrency:
+  group: intelligence
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: pip install -r services/api/requirements.txt
+      # carries the queue and failure counts between runs
+      - uses: actions/cache@v5
+        with:
+          path: services/api/verity/intelligence/data/state.json
+          key: intelligence-state-${{ hashFiles('services/api/verity/intelligence/data/state.json') }}-${{ github.run_id }}
+          restore-keys: intelligence-state-${{ hashFiles('services/api/verity/intelligence/data/state.json') }}-
+      - name: Run
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          CHOSEN: ${{ inputs.cadence }}
+          PYTHONPATH: services/api
+        run: |
+          case "$SCHEDULE" in
+            '23 2 * * 1') cadence=weekly ;;
+            '53 2 2 * *') cadence=monthly ;;
+            '') cadence="${CHOSEN:-weekly}" ;;
+            *) cadence=daily ;;
+          esac
+          python -m verity.intelligence.monitor run --cadence "$cadence" --report intelligence-report.md
+          cat intelligence-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: intelligence
+          path: |
+            intelligence-report.md
+            services/api/verity/intelligence/data/state.json

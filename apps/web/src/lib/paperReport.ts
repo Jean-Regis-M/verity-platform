@@ -3,6 +3,7 @@ import type { Analysis } from './analyze'
 import type { DoiCheck } from './citations'
 import type { Paper } from './paper'
 import type { Report } from './report'
+import { DETECTOR_STATUS_DETAIL } from './detectorStatus'
 
 export function paperReport(paper: Pick<Paper, 'name' | 'format' | 'sections' | 'words' | 'notes' | 'blocks' | 'latex'>, a: Analysis, dois: DoiCheck[] = [], reviewed = new Set<string>()): Report {
   const count = (category: string) => a.findings.filter((f) => f.category === category).length
@@ -25,7 +26,7 @@ export function paperReport(paper: Pick<Paper, 'name' | 'format' | 'sections' | 
     sections: [
       {
         heading: '1. AI-associated writing signals by section',
-        paragraphs: ['These describe the output of a model. They are not a probability of AI use or a judgement about an author. Section results are not combined into one score.'],
+        paragraphs: [DETECTOR_STATUS_DETAIL, 'These describe the output of a model. They are not a probability of AI use or a judgement about an author. Section results are not combined into one score.'],
         table: {
           head: ['Section', 'Words', 'Sentences', 'Result', 'Uncertainty', 'Indicators'],
           rows: a.sections.map((x) => [x.title, String(x.words), String(x.sentences), x.signal, x.uncertainty, x.indicators.join(' ')]),

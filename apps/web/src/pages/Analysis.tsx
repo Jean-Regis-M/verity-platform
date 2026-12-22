@@ -9,6 +9,7 @@ import { ml } from '../lib/ml'
 import { detectionReport } from '../lib/report'
 import { useStore } from '../lib/store'
 import { toUtf16Offsets } from '../lib/text'
+import { DETECTOR_STATUS, DETECTOR_STATUS_DETAIL, STRENGTH } from '../lib/detectorStatus'
 
 const TONE: Record<string, Tone> = { elevated: 'warn', mixed: 'info', 'no-strong-signal': 'good' }
 const NAMES: Record<string, string> = {
@@ -86,16 +87,12 @@ export default function Analysis() {
           <Card>
             <Badge tone={TONE[a.label] ?? 'info'}>Uncertainty: {a.uncertainty}</Badge>
             <h2 className="mt-2 font-serif text-2xl font-semibold">{a.headline}</h2>
+            <p className="mt-2 text-sm"><strong>Signal strength:</strong> {STRENGTH[a.label] ?? 'Not assessed'}. <strong>Model status:</strong> {DETECTOR_STATUS}.</p>
+            <p className="mt-1 text-xs text-muted">{DETECTOR_STATUS_DETAIL} <a className="underline" href="#/validation">See the test results</a>.</p>
             {a.score !== null && (
-              <div className="mt-3">
-                <div className="h-2.5 rounded-full bg-sunken" role="meter" aria-label="Ensemble signal strength" aria-valuemin={0} aria-valuemax={1} aria-valuenow={a.score}>
-                  <div className="h-full rounded-full bg-info" style={{ width: `${a.score * 100}%` }} />
-                </div>
-                <p className="mt-1 text-xs text-muted">
-                  Ensemble signal {a.score.toFixed(2)} on a 0 to 1 scale (disagreement {a.disagreement.toFixed(2)}). This is not the probability that
-                  you, or anyone, used AI.
-                </p>
-              </div>
+              <p className="mt-1 text-xs text-muted">
+                Uncalibrated model score {a.score.toFixed(2)} (range 0 to 1, disagreement {a.disagreement.toFixed(2)}). It is not the probability that you, or anyone, used AI.
+              </p>
             )}
             {a.reasons.map((r) => <p key={r} className="mt-1 text-sm">{r}</p>)}
           </Card>
@@ -110,7 +107,7 @@ export default function Analysis() {
                   <>
                     <p className="mt-1 font-serif text-3xl tabular-nums">{d.calibrated?.toFixed(2)}</p>
                     <p className="text-xs text-muted">
-                      Calibrated signal · raw {d.raw_score} · {d.processing_ms} ms<br />
+                      Uncalibrated score · raw {d.raw_score} · {d.processing_ms} ms<br />
                       {d.version}
                       {d.measured.auroc !== undefined && <><br />Validation AUROC {d.measured.auroc.toFixed(3)}</>}
                     </p>
@@ -164,7 +161,7 @@ export default function Analysis() {
               {current.limitations.map((l) => <li key={l}>{l}</li>)}
             </ul>
             <p className="mt-2 text-xs text-muted">
-              Model {current.model_version} · calibrated on {current.datasets.join(', ')} · {current.words} words · server time {current.processing_ms} ms ·{' '}
+              Model {current.model_version} · trained on {current.datasets.join(', ')} · {current.words} words · server time {current.processing_ms} ms ·{' '}
               <a className="underline" href="#/methodology">Methodology and measured error rates</a>
             </p>
           </Card>

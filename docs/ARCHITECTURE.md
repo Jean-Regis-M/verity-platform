@@ -15,7 +15,7 @@ flowchart LR
   subgraph Server["VERITY API (operator's trust)"]
     Guard[Guard: size limit,<br/>rate limit, headers, CORS]
     Writing[writing/<br/>rules, protection, validation]
-    Detect[detection/<br/>stylometry + calibrated ensemble]
+    Detect[detection/<br/>stylometry + experimental ensemble]
     Sim[similarity/<br/>retrieval, alignment, classification]
     Corpus[(SQLite FTS5 +<br/>fingerprints)]
     Guard --> Writing

@@ -1,4 +1,4 @@
-"""Detector providers and the calibrated ensemble.
+"""Detector providers and their ensemble. Experimental for academic writing (docs/validation).
 
 Weights, calibration curves and thresholds come from `model.json`, which is
 written by `evaluation/train_detectors.py`. If it is missing, detectors report
@@ -25,7 +25,8 @@ LIMITATIONS = [
     "A score is a statistical signal, not proof of who wrote a text, and must not be used alone to allege misconduct.",
     "Edited, paraphrased, translated or mixed human and AI text can evade or confuse every detector here.",
     "Formal, formulaic or non-native English writing can be flagged wrongly.",
-    "Calibrated on English only, on the public datasets named in the methodology page.",
+    "Trained and tested on English only, on the public datasets named in the methodology page.",
+    "Experimental: it did not meet the criteria for calibration on academic writing, so no score is a likelihood of AI use.",
 ]
 
 

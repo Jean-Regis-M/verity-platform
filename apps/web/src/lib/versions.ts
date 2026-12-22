@@ -6,7 +6,7 @@ import { sha256, type Analysis, type Options } from './analyze'
 import type { Paper } from './paper'
 
 /** Raise when an analysis rule changes, so that a comparison can say the tool changed too. */
-export const ENGINE = '2026.12.2'
+export const ENGINE = '2026.12.3'
 
 export interface Inventory {
   citations: string[]

@@ -21,6 +21,22 @@ _NUMBER_WORDS = {
 _NEGATIONS = {"not", "no", "never", "none", "neither", "nor", "cannot", "without", "nothing", "nobody"}
 _HEDGES = {"may", "might", "could", "possibly", "likely", "unlikely", "suggests", "appears", "seems", "perhaps"}
 _ABSOLUTES = {"all", "always", "every", "only", "must", "proves", "certainly", "definitely", "none", "never"}
+# the same kinds of claim the browser's preservation lock protects (apps/web/src/lib/preservation.ts)
+_CLAIMS = {
+    "comparison": set("more less fewer higher lower better worse greater smaller increase increases increased decrease "
+                      "decreases decreased improve improves improved outperform outperforms significantly faster slower "
+                      "larger longer shorter stronger weaker older younger cheaper harder easier".split()),
+    "cause or association": set("cause causes caused because therefore thus hence correlate correlates correlated correlation "
+                                "associate associated association predict predicts".split()),
+    "direction or role": set("before after above below positive positively negative negatively significant insignificant "
+                             "nonsignificant accept accepted reject rejected retain retained include includes included "
+                             "exclude excludes excluded maximum minimum independent dependent present absent success failure "
+                             "single several multiple".split()),
+    "certainty": set("will would should suggest suggests suggested indicate indicates appear seem prove proves proved "
+                     "demonstrate demonstrates show shows confirm confirms preliminary potentially".split()),
+}
+_SYMBOLS = re.compile(r"[<>≤≥=±]")
+
 _UNITS = re.compile(
     r"\d\s?(kg|g|mg|km|m|cm|mm|nm|s|ms|h|hz|khz|mhz|ghz|kb|mb|gb|tb|°c|°f|k|v|w|kw|a|mol|l|ml|usd|eur|gbp)\b",
     re.I,
@@ -113,6 +129,22 @@ def validate(original: str, revised: str, terminology: list[str] | None = None) 
         changed = {w for w in vocabulary if wa[w] != wb[w]}
         if changed:
             checks.append(_check(name, "warn", f"Words affecting {meaning} changed: {', '.join(sorted(changed))}"))
+
+    for name, vocabulary in _CLAIMS.items():
+        # "shows" and "show" differ only in agreement, so both count as "show"
+        def counts(c: Counter, vocabulary: set = vocabulary) -> Counter:
+            out: Counter = Counter()
+            for w in vocabulary & set(c):
+                out[w[:-1] if w.endswith("s") and w[:-1] in vocabulary else w] += c[w]
+            return out
+
+        before, after = counts(wa), counts(wb)
+        if before != after:
+            changed = sorted(set(_missing(before, after)) | set(_missing(after, before)))
+            checks.append(_check(name, "warn", f"Words affecting {name} changed: {', '.join(changed)}"))
+
+    if Counter(_SYMBOLS.findall(original)) != Counter(_SYMBOLS.findall(revised)):
+        checks.append(_check("inequality or sign", "fail", "A comparison or equality sign changed"))
 
     content_a = {w for w in wa if w not in STOPWORDS}
     content_b = {w for w in wb if w not in STOPWORDS}

@@ -39,7 +39,7 @@ from verity.detection.features import FEATURES, normalise, vector  # noqa: E402
 from verity.text import words  # noqa: E402
 
 CACHE = ROOT / "evaluation" / ".cache"
-LM_REPO = "https://huggingface.co/Xenova/distilgpt2/resolve/main"
+LM_REPO = "https://huggingface.co/Xenova/distilgpt2/resolve/a41c10485c18a64b6606729b6a082330cbd8f49e"
 LM_FILE = "onnx/decoder_model_quantized.onnx"
 MAX_TOKENS = 256
 MIN_WORDS = 80

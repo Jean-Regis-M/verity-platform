@@ -1,0 +1,598 @@
+[
+ {
+  "key": "page:alibaba",
+  "kind": "model-family",
+  "provider": "Alibaba",
+  "family": "Qwen",
+  "model_id": "",
+  "public_name": "Qwen",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://www.alibabacloud.com/help/en/model-studio/models",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "qwen3.7-plus",
+   "qwen3.8-flash",
+   "qwen4-max"
+  ],
+  "evidence": [
+   {
+    "url": "https://www.alibabacloud.com/help/en/model-studio/models",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:anthropic",
+  "kind": "model-family",
+  "provider": "Anthropic",
+  "family": "Claude",
+  "model_id": "",
+  "public_name": "Claude",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://platform.claude.com/docs/en/models/overview.md",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "claude-fable-5-2",
+   "claude-haiku-5-5",
+   "claude-opus-5-6",
+   "claude-sonnet-5-6"
+  ],
+  "evidence": [
+   {
+    "url": "https://platform.claude.com/docs/en/models/overview.md",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:claude-code",
+  "kind": "agent-application",
+  "provider": "Anthropic",
+  "family": "Claude Code",
+  "model_id": "",
+  "public_name": "Claude Code",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://code.claude.com/docs/en/overview.md",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [],
+  "evidence": [
+   {
+    "url": "https://code.claude.com/docs/en/overview.md",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:cohere",
+  "kind": "model-family",
+  "provider": "Cohere",
+  "family": "Command",
+  "model_id": "",
+  "public_name": "Command",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://docs.cohere.com/docs/models",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "command-a",
+   "command-a-03-2025",
+   "command-a-plus",
+   "command-a-plus-05-2026",
+   "command-r",
+   "command-r-03-2024",
+   "command-r-08-2024",
+   "command-r-plus",
+   "command-r-plus-04-2024",
+   "command-r-plus-08-2024"
+  ],
+  "evidence": [
+   {
+    "url": "https://docs.cohere.com/docs/models",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:deepseek",
+  "kind": "model-family",
+  "provider": "DeepSeek",
+  "family": "DeepSeek",
+  "model_id": "",
+  "public_name": "DeepSeek",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://api-docs.deepseek.com/",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "deepseek-v4-flash",
+   "deepseek-v4-pro",
+   "deepseek-v4.1-flash"
+  ],
+  "evidence": [
+   {
+    "url": "https://api-docs.deepseek.com/",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:google",
+  "kind": "model-family",
+  "provider": "Google",
+  "family": "Gemini",
+  "model_id": "",
+  "public_name": "Gemini",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://ai.google.dev/gemini-api/docs/models",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "gemini-2.0-flash",
+   "gemini-2.0-flash-lite",
+   "gemini-2.5-flash",
+   "gemini-2.5-flash-lite",
+   "gemini-2.5-pro",
+   "gemini-3-flash",
+   "gemini-3-pro",
+   "gemini-3.1-flash",
+   "gemini-3.1-flash-lite",
+   "gemini-3.1-pro",
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash",
+   "gemini-3.8-flash",
+   "gemini-3.8-flash-lite"
+  ],
+  "evidence": [
+   {
+    "url": "https://aistudio.google.com/docs/models",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "hf:HuggingFaceTB/SmolLM2-360M-Instruct",
+  "kind": "model",
+  "provider": "HuggingFaceTB",
+  "family": "SmolLM2-360M-Instruct",
+  "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "public_name": "SmolLM2-360M-Instruct",
+  "version": "",
+  "release_date": "",
+  "repository_created": "2024-10-31",
+  "architectures": [
+   "LlamaForCausalLM"
+  ],
+  "modalities": [
+   "text-generation"
+  ],
+  "documentation_url": "",
+  "model_card_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct",
+  "license": "apache-2.0",
+  "inference_methods": [
+   "transformers"
+  ],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "in-use",
+  "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "identifiers_observed": [],
+  "evidence": [
+   {
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct",
+    "retrieved_at": "2026-12-22",
+    "note": "Hugging Face Hub metadata"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:manus",
+  "kind": "agent-application",
+  "provider": "Manus",
+  "family": "Manus",
+  "model_id": "",
+  "public_name": "Manus",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://manus.im/docs/introduction/welcome",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [],
+  "evidence": [
+   {
+    "url": "https://manus.im/docs/introduction/welcome",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:meta",
+  "kind": "model-family",
+  "provider": "Meta",
+  "family": "Llama",
+  "model_id": "",
+  "public_name": "Llama",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://www.llama.com/docs/model-cards-and-prompt-formats/",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [],
+  "evidence": [
+   {
+    "url": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:mistral",
+  "kind": "model-family",
+  "provider": "Mistral AI",
+  "family": "Mistral",
+  "model_id": "",
+  "public_name": "Mistral",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://docs.mistral.ai/getting-started/models",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "codestral-22b",
+   "codestral-7b",
+   "devstral-medium",
+   "devstral-medium-2507",
+   "devstral-small",
+   "devstral-small-2505",
+   "devstral-small-2507",
+   "devstral-small-2512",
+   "magistral-medium",
+   "magistral-medium-2506",
+   "magistral-medium-2507",
+   "magistral-medium-2509",
+   "magistral-small",
+   "magistral-small-2506",
+   "magistral-small-2507",
+   "magistral-small-2509",
+   "ministral-14b",
+   "ministral-14b-2512",
+   "ministral-3b",
+   "ministral-3b-2410",
+   "ministral-3b-2512",
+   "ministral-8b",
+   "ministral-8b-2410",
+   "ministral-8b-2512",
+   "mistral-7b",
+   "mistral-large",
+   "mistral-large-2402",
+   "mistral-large-2407",
+   "mistral-large-2411",
+   "mistral-large-2512",
+   "mistral-medium",
+   "mistral-medium-2312",
+   "mistral-medium-2505",
+   "mistral-medium-2508",
+   "mistral-small",
+   "mistral-small-2402",
+   "mistral-small-2409",
+   "mistral-small-2501",
+   "mistral-small-2503",
+   "mistral-small-2506",
+   "mistral-small-2603"
+  ],
+  "evidence": [
+   {
+    "url": "https://docs.mistral.ai/models",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:openai",
+  "kind": "model-family",
+  "provider": "OpenAI",
+  "family": "GPT",
+  "model_id": "",
+  "public_name": "GPT",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://developers.openai.com/api/docs/models",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "gpt-5.6",
+   "gpt-6",
+   "gpt-6.1",
+   "gpt-6.2",
+   "gpt-6.3"
+  ],
+  "evidence": [
+   {
+    "url": "https://developers.openai.com/api/docs/models",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:perplexity",
+  "kind": "inference-provider",
+  "provider": "Perplexity",
+  "family": "Sonar",
+  "model_id": "",
+  "public_name": "Sonar",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://docs.perplexity.ai/getting-started/models",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "sonar",
+   "sonar-reasoning"
+  ],
+  "evidence": [
+   {
+    "url": "https://docs.perplexity.ai/docs/agent-api/models",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "page:xai",
+  "kind": "model-family",
+  "provider": "xAI",
+  "family": "Grok",
+  "model_id": "",
+  "public_name": "Grok",
+  "version": "",
+  "release_date": "",
+  "repository_created": "",
+  "architectures": [],
+  "modalities": [],
+  "documentation_url": "https://docs.x.ai/docs/models",
+  "model_card_url": "",
+  "license": "",
+  "inference_methods": [],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "registered",
+  "revision": "",
+  "identifiers_observed": [
+   "grok-4",
+   "grok-4.3",
+   "grok-4.5",
+   "grok-4.6",
+   "grok-4.7"
+  ],
+  "evidence": [
+   {
+    "url": "https://docs.grok.com/developers/models",
+    "retrieved_at": "2026-12-22",
+    "note": "Official documentation"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "hf:Xenova/all-MiniLM-L6-v2",
+  "kind": "model",
+  "provider": "Xenova",
+  "family": "all-MiniLM-L6-v2",
+  "model_id": "Xenova/all-MiniLM-L6-v2",
+  "public_name": "all-MiniLM-L6-v2",
+  "version": "",
+  "release_date": "",
+  "repository_created": "2023-05-02",
+  "architectures": [
+   "BertModel"
+  ],
+  "modalities": [
+   "feature-extraction"
+  ],
+  "documentation_url": "",
+  "model_card_url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2",
+  "license": "apache-2.0",
+  "inference_methods": [
+   "transformers.js"
+  ],
+  "limitations": [],
+  "evaluation_datasets": [],
+  "detection_evaluation": "not evaluated",
+  "category": "verified",
+  "status": "in-use",
+  "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+  "identifiers_observed": [],
+  "evidence": [
+   {
+    "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2",
+    "retrieved_at": "2026-12-22",
+    "note": "Hugging Face Hub metadata"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ },
+ {
+  "key": "hf:Xenova/distilgpt2",
+  "kind": "model",
+  "provider": "Xenova",
+  "family": "distilgpt2",
+  "model_id": "Xenova/distilgpt2",
+  "public_name": "distilgpt2",
+  "version": "",
+  "release_date": "",
+  "repository_created": "2023-05-03",
+  "architectures": [
+   "GPT2LMHeadModel"
+  ],
+  "modalities": [
+   "text-generation"
+  ],
+  "documentation_url": "",
+  "model_card_url": "https://huggingface.co/Xenova/distilgpt2",
+  "license": "",
+  "inference_methods": [
+   "transformers.js"
+  ],
+  "limitations": [
+   "Licence: Not declared"
+  ],
+  "evaluation_datasets": [],
+  "detection_evaluation": "used by VERITY's detector; see docs/EVALUATION_REPORT.md",
+  "category": "verified",
+  "status": "in-use",
+  "revision": "a41c10485c18a64b6606729b6a082330cbd8f49e",
+  "identifiers_observed": [],
+  "evidence": [
+   {
+    "url": "https://huggingface.co/Xenova/distilgpt2",
+    "retrieved_at": "2026-12-22",
+    "note": "Hugging Face Hub metadata"
+   }
+  ],
+  "last_verified": "2026-12-22"
+ }
+]

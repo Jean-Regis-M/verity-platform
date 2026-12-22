@@ -27,7 +27,7 @@ period can take up to a minute.
 | Tool | What you get |
 |---|---|
 | **Plagiarism checker** | Exact, near and paraphrased overlap, classified by attribution, with the source passage and address; quote-and-cite actions |
-| **AI-content detector** | Up to three calibrated signals with their disagreement, including "mixed" and "not enough text" outcomes |
+| **AI-content detector** | **Experimental.** Up to three uncalibrated signals with their disagreement, including "mixed" and "not enough text" outcomes. It failed the academic-writing [validation](docs/validation/RELEASE_READINESS_REPORT.md) |
 | **Grammar and style** | Grammar and spelling checked on your device, readability and style findings, version history |
 | **Humanizer and paraphraser** | 11 objectives and 3 levels; accept, reject or edit each change; citations, quotations, numbers, names, code and links are protected |
 | **Document comparison** | Shared passages and word differences between two texts |
@@ -96,7 +96,7 @@ flowchart TB
   subgraph API["FastAPI service on Render"]
     Guard[Size limit, rate limit,<br/>security headers, CORS]
     Writing[writing<br/>rules, protection, validation]
-    Detection[detection<br/>stylometry, calibrated ensemble]
+    Detection[detection<br/>stylometry, experimental ensemble]
     Similarity[similarity<br/>retrieval, alignment, classification]
     DB[(SQLite full-text index<br/>and fingerprints)]
     Guard --> Writing
@@ -143,7 +143,7 @@ flowchart LR
   T[Your text] --> S[Writing-style statistics<br/>on the server]
   T -. optional, on your device .-> F[Fast-DetectGPT curvature]
   T -. optional, on your device .-> P[Language-model perplexity]
-  S --> C[Calibrate and combine]
+  S --> C[Score and combine]
   F --> C
   P --> C
   C --> R[Label, uncertainty,<br/>disagreement and limitations]
