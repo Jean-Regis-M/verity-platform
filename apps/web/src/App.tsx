@@ -1,5 +1,5 @@
 import {
-  BookOpen, FileSearch, FlaskConical, Gauge, GitCompare, GraduationCap, History, Menu, Moon, PenLine, Settings, ShieldCheck, Shuffle,
+  BookOpen, Code, FileSearch, FlaskConical, Gauge, GitCompare, GraduationCap, History, Menu, Moon, PenLine, Settings, ShieldCheck, Shuffle,
   Sparkles, Sun, UserRound, X,
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
@@ -90,7 +90,11 @@ function Shell() {
             ))}
           </div>
         ))}
-        <button type="button" onClick={toggleTheme} className="mt-auto flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted hover:bg-sunken">
+        <a href="https://github.com/Jean-Regis-M/verity-platform" target="_blank" rel="noreferrer noopener" className="mt-auto flex items-center gap-2.5 rounded-lg border border-line px-2 py-2 text-sm font-medium hover:bg-sunken">
+          <Code className="size-4" aria-hidden />
+          Source code on GitHub
+        </a>
+        <button type="button" onClick={toggleTheme} className="mt-2 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted hover:bg-sunken">
           {theme === 'dark' ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
           {theme === 'dark' ? 'Light theme' : 'Dark theme'}
         </button>

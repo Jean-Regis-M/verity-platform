@@ -17,8 +17,14 @@ const shot = async (page: Page, name: string) => {
 }
 
 test('screenshots', async ({ page }) => {
+  const show = (testId: string) =>
+    page.getByTestId(testId).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 24))
+
   await page.goto('')
+  await page.getByRole('textbox', { name: 'Your text' }).fill(DRAFT)
+  await page.evaluate(() => (document.activeElement as HTMLElement).blur())
   await shot(page, 'landing')
+  await page.getByRole('button', { name: 'Clear' }).click()
 
   await page.goto('#/write')
   await page.getByRole('textbox', { name: 'Document editor' }).click()
@@ -34,11 +40,13 @@ test('screenshots', async ({ page }) => {
   await page.goto('#/originality')
   await page.getByRole('button', { name: 'Check for plagiarism' }).click()
   await expect(page.getByTestId('matches')).toContainText('Source text')
+  await show('similarity-summary')
   await shot(page, 'originality')
 
   await page.goto('#/analysis')
   await page.getByRole('button', { name: 'Detect AI content' }).click()
   await expect(page.getByTestId('detection')).toContainText('Writing-style statistics')
+  await show('detection')
   await shot(page, 'ai-analysis')
 
   await page.goto('#/methodology')
