@@ -132,3 +132,12 @@ def test_citation_in_an_earlier_sentence_does_not_attribute_a_copied_passage():
     text = f"The tool helps (Smith, 2020). The draft has a mistake. {copied} My notes continue here."
     report = analyse(text, [(Source(key="u1", title="My source", text=copied), "user")])
     assert [m["type"] for m in report["matches"]] == ["unattributed-exact"]
+
+
+def test_contact_address_is_sent_only_while_configured(monkeypatch):
+    monkeypatch.delenv("CONTACT_URL", raising=False)
+    assert "http" not in providers.user_agent()
+    monkeypatch.setenv("CONTACT_URL", "https://example.org/project")
+    assert "(+https://example.org/project)" in providers.user_agent()
+    monkeypatch.setenv("CONTACT_URL", "bad\r\nX-Injected: 1")
+    assert "Injected" not in providers.user_agent()

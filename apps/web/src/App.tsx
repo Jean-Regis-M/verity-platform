@@ -4,6 +4,7 @@ import {
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Wordmark } from './components/Logo'
 import Landing from './pages/Landing'
 import { StoreProvider } from './lib/store'
 
@@ -22,14 +23,16 @@ const Methodology = lazy(() => info().then((m) => ({ default: m.Methodology })))
 const Docs = lazy(() => info().then((m) => ({ default: m.Docs })))
 
 const NAV = [
-  ['Workspaces', [
-    ['/write', 'Grammar and style', PenLine],
-    ['/humanize', 'AI humanizer', Sparkles],
-    ['/humanize?goal=paraphrase', 'Advanced paraphraser', Shuffle],
-    ['/humanize?goal=academic', 'Academic assistant', GraduationCap],
-    ['/originality', 'Plagiarism and similarity', FileSearch],
-    ['/analysis', 'AI-text analysis', Gauge],
+  ['Check', [
+    ['/originality', 'Plagiarism checker', FileSearch],
+    ['/analysis', 'AI-content detector', Gauge],
     ['/compare', 'Document comparison', GitCompare],
+  ]],
+  ['Write', [
+    ['/write', 'Grammar and style', PenLine],
+    ['/humanize', 'Humanizer', Sparkles],
+    ['/humanize?goal=paraphrase', 'Paraphraser', Shuffle],
+    ['/humanize?goal=academic', 'Academic assistant', GraduationCap],
   ]],
   ['Yours', [
     ['/profile', 'Writing profile', UserRound],
@@ -67,19 +70,18 @@ function Shell() {
         Skip to content
       </a>
       <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
-        <Link to="/" className="font-serif text-xl font-bold tracking-wide">VERITY</Link>
+        <Link to="/" aria-label="Verity home"><Wordmark compact /></Link>
         <button type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)} className="rounded-md p-2">
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </header>
       <nav aria-label="Main" className={`no-print ${open ? 'block' : 'hidden'} border-r border-line bg-surface px-3 py-4 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto`}>
-        <Link to="/" className="hidden items-center gap-2 px-2 pb-4 lg:flex">
-          <svg viewBox="0 0 32 32" className="size-8" aria-hidden><rect width="32" height="32" rx="7" fill="#0d1b2a" /><path d="M8 9l8 15 8-15" fill="none" stroke="#35c3a0" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <span className="font-serif text-2xl font-bold tracking-wide">VERITY</span>
+        <Link to="/" aria-label="Verity home" className="mb-5 hidden border-b border-line px-2 pb-4 lg:block">
+          <Wordmark />
         </Link>
         {NAV.map(([group, items]) => (
           <div key={group} className="mb-4">
-            <p className="px-2 pb-1 text-[0.7rem] font-semibold uppercase tracking-widest text-muted">{group}</p>
+            <p className="px-2 pb-1 text-xs font-semibold text-muted">{group}</p>
             {items.map(([to, label, Icon]) => (
               <Link key={to} to={to} aria-current={here === to ? 'page' : undefined} className={`flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm ${here === to ? 'bg-accent-soft font-semibold text-accent' : 'text-muted hover:bg-sunken hover:text-ink'}`}>
                 <Icon className="size-4" aria-hidden />

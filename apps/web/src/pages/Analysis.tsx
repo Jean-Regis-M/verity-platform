@@ -1,8 +1,12 @@
 import { useState } from 'react'
+import { DocumentInput } from '../components/DocumentInput'
+import { ReportDownload } from '../components/ReportDownload'
+import { useAutoRun } from '../lib/autorun'
 import { Badge, Button, Card, Empty, Notice, PageTitle, type Tone } from '../components/ui'
 import { api, type DetectionResult } from '../lib/api'
 import { MAX_CHARS } from '../lib/files'
 import { ml } from '../lib/ml'
+import { detectionReport } from '../lib/report'
 import { useStore } from '../lib/store'
 import { toUtf16Offsets } from '../lib/text'
 
@@ -47,13 +51,16 @@ export default function Analysis() {
     }
   }
 
+  useAutoRun(run)
+
   const a = current?.assessment
   return (
     <>
-      <PageTitle title="AI-text analysis">
+      <PageTitle title="AI-content detector">
         Statistical signals associated with machine-generated English. These are probabilistic, can be wrong in both directions, and are never
         proof of authorship or misconduct.
       </PageTitle>
+      <DocumentInput label="Text to analyse" />
       <Card>
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" className="mt-1" checked={useModel} onChange={(e) => setUseModel(e.target.checked)} />
@@ -63,9 +70,8 @@ export default function Analysis() {
           </span>
         </label>
         <Button variant="primary" className="mt-3" busy={!!state.busy} disabled={!store.text.trim() || store.text.length > MAX_CHARS} onClick={run}>
-          Analyse text
+          Detect AI content
         </Button>
-        {!store.text.trim() && <p className="mt-2 text-sm text-muted">Add a document in the Writing workspace first.</p>}
       </Card>
       <div className="mt-4 space-y-3">
         {state.busy && <Notice>{state.busy}…</Notice>}
@@ -136,6 +142,8 @@ export default function Analysis() {
               </ul>
             </Card>
           )}
+
+          <ReportDownload filename="verity-ai-report" build={() => detectionReport(current, NAMES)} />
 
           <Card>
             <h3 className="font-semibold">Was this wrong?</h3>

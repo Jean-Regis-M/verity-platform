@@ -1,5 +1,6 @@
 import type { Editor as TiptapEditor } from '@tiptap/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { CopyButton } from '../components/CopyButton'
 import { Editor, type Mark } from '../components/Editor'
 import { Badge, Button, Card, Empty, Notice, PageTitle, Stat } from '../components/ui'
 import { api, fixOffsets, type Finding, type Readability } from '../lib/api'
@@ -84,6 +85,11 @@ export default function Write() {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div>
           <Editor marks={marks} focus={focus} onMarkClick={setFocus} onReady={onReady} />
+          {store.text && (
+            <div className="mt-2 flex justify-end">
+              <CopyButton text={store.text} label="Copy whole document" variant="primary" />
+            </div>
+          )}
           {!store.text && (
             <Button variant="ghost" className="mt-2" onClick={() => store.replaceHtml(SAMPLE)}>
               Load a sample document

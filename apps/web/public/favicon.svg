@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Verity">
+  <rect width="64" height="64" rx="7" fill="#132450"/>
+  <path fill="#fbfaf6" d="M10.5 13H31v1.7c-3 .1-4.4.9-4.2 2.900L35.4 39.6 43.2 18.6c.8-2.4-.7-3.8-4.2-3.900V13h14.500v1.700c-2.600.2-3.900 1.200-4.8 3.500L35.8 48.5h-2.3L19 17.6c-.9-2-2.6-2.800-5.500-2.900h-3z"/>
+  <path fill="#c3a165" d="M19 53.2h26v1.9H19z"/>
+</svg>

@@ -1,3 +1,5 @@
+<img src="apps/web/public/logo.svg" width="72" alt="Verity logo">
+
 # VERITY
 
 **Write clearly. Attribute honestly. Read AI signals with care.**
@@ -17,6 +19,8 @@ their uncertainty. No account, no analytics, and it runs at no hosting cost.
 ![Writing workspace](docs/screenshots/writing-workspace.png)
 
 ## What it does
+
+Paste, type or open a document on the home page or in any tool. Plagiarism and AI-content results can be downloaded as Word, web page or PDF reports, and improved text has a copy button.
 
 | Workspace | What you get |
 |---|---|

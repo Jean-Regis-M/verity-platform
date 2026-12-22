@@ -24,8 +24,8 @@ async function write(page: Page, text = DRAFT) {
 test('full journey: write, correct, analyse, check originality, rewrite, export', async ({ page }) => {
   const errors = watch(page)
   await page.goto('')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('stand behind')
-  await page.getByRole('link', { name: 'Open the writing workspace' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Check your writing')
+  await page.getByRole('link', { name: 'Open the full editor' }).click()
 
   await write(page)
   const list = page.getByTestId('grammar-list')
@@ -41,7 +41,7 @@ test('full journey: write, correct, analyse, check originality, rewrite, export'
   await expect(page.getByText('Words per sentence')).toBeVisible()
 
   await page.goto('#/analysis')
-  await page.getByRole('button', { name: 'Analyse text' }).click()
+  await page.getByRole('button', { name: 'Detect AI content' }).click()
   await expect(page.getByTestId('detection')).toContainText('Writing-style statistics')
 
   await page.goto('#/originality')
@@ -49,7 +49,7 @@ test('full journey: write, correct, analyse, check originality, rewrite, export'
   await page.getByRole('button', { name: 'Add text' }).click()
   await page.getByLabel('Reference title').fill('My source')
   await page.getByLabel('Reference text').fill('Plagiarism is the fraudulent representation of another person\'s language, thoughts, ideas, or expressions as one\'s own original work.')
-  await page.getByRole('button', { name: 'Check originality' }).click()
+  await page.getByRole('button', { name: 'Check for plagiarism' }).click()
   await expect(page.getByTestId('matches')).toContainText('Identical wording, no attribution')
   await page.getByTestId('matches').getByRole('button', { name: 'Quote and cite' }).first().click()
   await expect(page.getByText(/Added \(/)).toBeVisible()
@@ -116,4 +116,43 @@ test('mobile layout has a working menu and no sideways scrolling', async ({ page
   await page.getByRole('button', { name: 'Open menu' }).click()
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Grammar and style' }).click()
   await expect(editor(page)).toBeVisible()
+})
+
+test('paste on the home page, run a check, copy and download the report', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const errors = watch(page)
+  await page.goto('')
+  await page.getByLabel('Your text').fill(DRAFT)
+  await page.getByRole('button', { name: 'Detect AI content' }).click()
+  await expect(page.getByTestId('detection')).toContainText('Writing-style statistics')
+
+  for (const [button, pattern] of [['Download Word', /verity-ai-report.*\.docx$/], ['Download web page', /verity-ai-report.*\.html$/]] as const) {
+    const download = page.waitForEvent('download')
+    await page.getByRole('button', { name: button }).click()
+    expect((await download).suggestedFilename()).toMatch(pattern)
+  }
+
+  await page.getByRole('button', { name: 'Copy text' }).click()
+  await expect(page.getByText('Copied')).toBeVisible()
+  expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r/g, '')).toBe(DRAFT)
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Plagiarism checker' }).click()
+  await page.getByLabel(/Search public sources/).uncheck()
+  await page.getByRole('button', { name: 'Check for plagiarism' }).click()
+  await expect(page.getByTestId('matches')).toContainText('Source text')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Download Word' }).click()
+  expect((await download).suggestedFilename()).toMatch(/verity-plagiarism-report.*\.docx$/)
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Humanizer' }).click()
+  await page.getByRole('button', { name: 'Analyse and rewrite' }).click()
+  await page.getByRole('button', { name: 'Accept all' }).click()
+  await page.getByRole('button', { name: 'Copy improved text' }).first().click()
+  await expect(page.getByText('Copied')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('(Smith, 2020)')
+
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await page.getByTestId('file-upload').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('A short note read from a file.') })
+  await expect(page.getByLabel('Text to improve')).toHaveValue('A short note read from a file.')
+  expect(errors).toEqual([])
 })

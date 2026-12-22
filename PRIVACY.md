@@ -10,6 +10,9 @@ VERITY has no accounts, analytics or advertising cookies.
 | Similarity with **Search public sources** on | The API also sends short phrases taken from your text to Wikipedia, OpenAlex, Crossref, arXiv (and Semantic Scholar or CORE if the operator configured keys). Turn the option off to prevent this |
 | Version history, settings, writing profile | Your browser's local storage only; delete them in the app or by clearing site data |
 
+If the operator sets `CONTACT_URL`, that address identifies the service to those source APIs.
+Removing the variable stops sending it.
+
 Background similarity jobs keep their **result** (which quotes matched passages)
 in server memory for at most 15 minutes, readable only with the random job id.
 

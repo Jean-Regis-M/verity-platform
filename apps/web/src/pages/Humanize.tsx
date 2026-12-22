@@ -1,12 +1,16 @@
 import { diffWordsWithSpace } from 'diff'
-import { Check, Copy, Redo2, RotateCcw, Undo2, X } from 'lucide-react'
+import { Check, Download, Redo2, RotateCcw, Undo2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Badge, Button, Card, Empty, Notice, PageTitle, Select, Stat } from '../components/ui'
+import { CopyButton } from '../components/CopyButton'
+import { DocumentInput } from '../components/DocumentInput'
+import { Badge, Button, Card, Notice, PageTitle, Select, Stat } from '../components/ui'
 import { api, fixOffsets, type RewriteResult, type Validation } from '../lib/api'
+import { useAutoRun } from '../lib/autorun'
 import { applyToHtml } from '../lib/doc'
 import { MAX_CHARS } from '../lib/files'
 import { ml } from '../lib/ml'
+import { download } from '../lib/report'
 import { useStore } from '../lib/store'
 import { cosine } from '../lib/stats'
 import { applyEdits, segment, splitSentences, type Edit } from '../lib/text'
@@ -148,6 +152,8 @@ export default function Humanize() {
     setNotice(`${chosen.length} changes applied to your document. The previous version is in History.`)
   }
 
+  useAutoRun(run)
+
   const marks = current?.proposals.map((p) => ({ id: p.id, start: p.start, end: p.end })) ?? []
   const validation = finalCheck ?? current?.validation
 
@@ -158,6 +164,7 @@ export default function Humanize() {
         tool does not disguise copying, and no rewrite can promise to pass any detector.
       </PageTitle>
 
+      <DocumentInput label="Text to improve" />
       <Card className="mb-4">
         <div className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_auto]">
           <Select label="Objective" value={goal} onChange={setGoal} options={GOALS} />
@@ -178,7 +185,6 @@ export default function Humanize() {
       {state.error && <Notice tone="bad">{state.error}</Notice>}
       {notice && <div className="mb-3"><Notice tone="good">{notice}</Notice></div>}
       {result && !current && <Notice tone="warn">The document changed since this analysis. Run it again.</Notice>}
-      {!store.text.trim() && <Empty title="Your document is empty">Write or open a document in the Writing workspace, then come back.</Empty>}
 
       {current && (
         <div className="space-y-4">
@@ -192,7 +198,7 @@ export default function Humanize() {
             <Button onClick={() => { setCursor(cursor + 1); setManual(undefined); setFinalCheck(undefined) }} disabled={cursor >= past.length - 1}><Redo2 className="size-4" aria-hidden />Redo</Button>
             <Button onClick={() => choose(new Set())} disabled={!accepted.size && manual === undefined}><RotateCcw className="size-4" aria-hidden />Restore original</Button>
             <span className="grow" />
-            <Button onClick={neural} disabled={!!state.busy} title="Runs a small language model on your device">Add neural suggestions (experimental)</Button>
+            <Button onClick={neural} disabled={!!state.busy} title="Runs a small language model on your device">Add model suggestions</Button>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -213,7 +219,7 @@ export default function Humanize() {
             <Card>
               <div className="mb-2 flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-muted">Improved ({accepted.size} of {current.proposals.length} changes)</h2>
-                <Button variant="ghost" onClick={() => void navigator.clipboard.writeText(revised)}><Copy className="size-4" aria-hidden />Copy</Button>
+                <CopyButton text={revised} label="Copy improved text" variant="primary" />
               </div>
               <div className="whitespace-pre-wrap font-serif text-lg leading-8" data-testid="revised">
                 {diffWordsWithSpace(current.original, revised).map((part, i) =>
@@ -235,6 +241,8 @@ export default function Humanize() {
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" onClick={applyToDocument} disabled={!accepted.size || manual !== undefined}>Apply accepted changes to document</Button>
             <Button onClick={verify}>Check meaning preservation</Button>
+            <CopyButton text={revised} label="Copy improved text" />
+            <Button onClick={() => download(new Blob([revised], { type: 'text/plain;charset=utf-8' }), 'verity-improved-text.txt')}><Download className="size-4" aria-hidden />Download text</Button>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-3">

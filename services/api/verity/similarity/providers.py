@@ -20,7 +20,18 @@ import httpx
 from .corpus import Source
 
 log = logging.getLogger("verity.providers")
-USER_AGENT = "verity-platform/1.0 (writing-originality checker)"
+
+
+def user_agent() -> str:
+    """Identify the service to source APIs.
+
+    Wikimedia asks automated clients to give a contact address. The operator sets it
+    with CONTACT_URL and withdraws it by removing that variable; nothing is built in.
+    """
+    contact = os.getenv("CONTACT_URL", "").strip()
+    if contact and contact.isprintable() and len(contact) <= 200:
+        return f"verity-platform/1.0 (+{contact})"
+    return "verity-platform/1.0 (writing-originality checker)"
 MAX_RESPONSE = 3_000_000
 
 
@@ -168,7 +179,7 @@ async def discover(queries: list[str], names: list[str], *, timeout: float = 12.
     status: dict[str, dict] = {n: {"ok": 0, "failed": 0, "results": 0, "error": ""} for n in names}
     found: dict[str, Source] = {}
 
-    async with httpx.AsyncClient(timeout=8.0, headers={"User-Agent": USER_AGENT}, follow_redirects=False) as client:
+    async with httpx.AsyncClient(timeout=8.0, headers={"User-Agent": user_agent()}, follow_redirects=False) as client:
         async def run(name: str) -> None:
             for query in queries:  # sequential per provider: be a polite client
                 try:

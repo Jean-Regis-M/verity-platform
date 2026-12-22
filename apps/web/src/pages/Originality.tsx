@@ -1,10 +1,14 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { DocumentInput } from '../components/DocumentInput'
+import { ReportDownload } from '../components/ReportDownload'
+import { useAutoRun } from '../lib/autorun'
 import { Badge, Button, Card, Empty, Notice, PageTitle, Stat, type Tone } from '../components/ui'
 import { api, fixOffsets, type Match, type SimilarityResult } from '../lib/api'
 import { applyToHtml, htmlToText } from '../lib/doc'
 import { importFile, MAX_CHARS } from '../lib/files'
 import { ml } from '../lib/ml'
+import { similarityReport } from '../lib/report'
 import { useStore } from '../lib/store'
 import { cosine } from '../lib/stats'
 import { segment, splitSentences } from '../lib/text'
@@ -126,13 +130,16 @@ export default function Originality() {
     }
   }
 
+  useAutoRun(run)
+
   const marks = current?.matches.map((m, i) => ({ id: String(i), start: m.start, end: m.end })) ?? []
 
   return (
     <>
-      <PageTitle title="Originality and similarity">
+      <PageTitle title="Plagiarism checker">
         Find wording shared with available sources and see whether it is attributed. Similarity is evidence to review, not a verdict of plagiarism.
       </PageTitle>
+      <DocumentInput label="Text to check" />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <Card>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -141,9 +148,8 @@ export default function Originality() {
             <label className="flex items-center gap-2"><input type="checkbox" checked={excludeBibliography} onChange={(e) => setExcludeBibliography(e.target.checked)} />Exclude reference list</label>
           </div>
           <Button variant="primary" className="mt-3" busy={!!state.busy} disabled={!store.text.trim() || store.text.length > MAX_CHARS} onClick={run}>
-            Check originality
+            Check for plagiarism
           </Button>
-          {!store.text.trim() && <p className="mt-2 text-sm text-muted">Add a document in the Writing workspace first.</p>}
         </Card>
         <Card>
           <h2 className="text-sm font-semibold">Your reference texts</h2>
@@ -188,6 +194,8 @@ export default function Originality() {
               <span key={name} className="mr-2">{name}: {s.results} results{s.failed ? ` (${s.failed} failed: ${s.error})` : ''}.</span>
             ))}
           </Notice>
+
+          <ReportDownload filename="verity-plagiarism-report" build={() => similarityReport(current, MATCH_TYPES)} />
 
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
@@ -251,7 +259,7 @@ export default function Originality() {
           )}
 
           <Card>
-            <h2 className="font-semibold">Similar meaning (experimental)</h2>
+            <h2 className="font-semibold">Similar meaning</h2>
             <p className="text-sm text-muted">Finds sentences that say something alike in different words. Relatedness is not copying.</p>
             <Button className="mt-2" onClick={semanticSearch} disabled={!!state.busy}>Run meaning comparison on this device</Button>
             {semantic && !semantic.length && <p className="mt-2 text-sm text-muted">No further semantic candidates.</p>}

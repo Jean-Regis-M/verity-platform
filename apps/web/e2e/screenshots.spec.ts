@@ -32,12 +32,12 @@ test('screenshots', async ({ page }) => {
   await shot(page, 'humanizer')
 
   await page.goto('#/originality')
-  await page.getByRole('button', { name: 'Check originality' }).click()
+  await page.getByRole('button', { name: 'Check for plagiarism' }).click()
   await expect(page.getByTestId('matches')).toContainText('Source text')
   await shot(page, 'originality')
 
   await page.goto('#/analysis')
-  await page.getByRole('button', { name: 'Analyse text' }).click()
+  await page.getByRole('button', { name: 'Detect AI content' }).click()
   await expect(page.getByTestId('detection')).toContainText('Writing-style statistics')
   await shot(page, 'ai-analysis')
 

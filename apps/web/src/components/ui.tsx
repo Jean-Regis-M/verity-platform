@@ -28,12 +28,12 @@ export function Button({
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-line bg-surface p-4 shadow-sm ${className}`}>{children}</section>
+  return <section className={`rounded-xl border border-line bg-surface p-4 ${className}`}>{children}</section>
 }
 
 const tones = {
   info: { box: 'bg-info-soft text-info', Icon: Info },
-  good: { box: 'bg-accent-soft text-accent', Icon: CheckCircle2 },
+  good: { box: 'bg-good-soft text-good', Icon: CheckCircle2 },
   warn: { box: 'bg-warn-soft text-warn', Icon: AlertTriangle },
   bad: { box: 'bg-bad-soft text-bad', Icon: XCircle },
 }

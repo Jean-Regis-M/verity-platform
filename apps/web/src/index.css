@@ -5,45 +5,53 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* "Ink and paper": warm paper, deep ink, one verification green. All pairs meet WCAG AA. */
+/* "Registrar's ink": cool paper, deep library blue, a gold rule used only by the mark. All text pairs meet WCAG AA. */
 :root {
-  --paper: #f7f5f0;
+  --paper: #f5f6f8;
   --surface: #ffffff;
-  --sunken: #efece4;
-  --ink: #0d1b2a;
-  --muted: #52606e;
-  --line: #ddd8cc;
-  --accent: #0b6b55;
+  --sunken: #eceef3;
+  --ink: #141b2e;
+  --muted: #4f586c;
+  --line: #d5d9e3;
+  --accent: #1c3f87;
   --accent-ink: #ffffff;
-  --accent-soft: #e0f0ea;
-  --warn: #8a4b00;
-  --warn-soft: #fbedd5;
-  --bad: #a3242c;
-  --bad-soft: #fbe4e4;
-  --info: #24518f;
-  --info-soft: #e3ecf8;
+  --accent-soft: #e5ebf7;
+  --good: #16623f;
+  --good-soft: #e1f1e8;
+  --warn: #855000;
+  --warn-soft: #faeed6;
+  --bad: #9f2330;
+  --bad-soft: #fae5e6;
+  --info: #35546f;
+  --info-soft: #e4ecf3;
   color-scheme: light;
 }
 .dark {
-  --paper: #0b121b;
-  --surface: #111b27;
-  --sunken: #0e1722;
-  --ink: #e8e6df;
-  --muted: #9fadbb;
-  --line: #263445;
-  --accent: #35c3a0;
-  --accent-ink: #04201a;
-  --accent-soft: #12342d;
-  --warn: #f0b45c;
-  --warn-soft: #33270f;
-  --bad: #ff8f93;
-  --bad-soft: #3a1a1e;
-  --info: #8fb6f0;
-  --info-soft: #16263f;
+  --paper: #111622;
+  --surface: #181f2e;
+  --sunken: #202939;
+  --ink: #e9ebf1;
+  --muted: #a5aec2;
+  --line: #303a4f;
+  --accent: #97b4f2;
+  --accent-ink: #0d1830;
+  --accent-soft: #233253;
+  --good: #6fd0a0;
+  --good-soft: #173428;
+  --warn: #efb661;
+  --warn-soft: #342912;
+  --bad: #ff959b;
+  --bad-soft: #3b1d23;
+  --info: #9cc0dd;
+  --info-soft: #1c2d3e;
   color-scheme: dark;
 }
 
 @theme inline {
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-serif: 'Newsreader Variable', Georgia, serif;
   --color-paper: var(--paper);
@@ -55,6 +63,8 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-bad: var(--bad);
@@ -113,7 +123,7 @@ body {
 .hl-active { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
 
 del.diff { background: var(--bad-soft); color: var(--bad); text-decoration: line-through; }
-ins.diff { background: var(--accent-soft); color: var(--accent); text-decoration: none; border-bottom: 2px solid var(--accent); }
+ins.diff { background: var(--good-soft); color: var(--good); text-decoration: none; border-bottom: 2px solid var(--good); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
