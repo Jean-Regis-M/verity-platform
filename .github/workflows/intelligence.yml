@@ -3,7 +3,7 @@
 name: Intelligence
 on:
   schedule:
-    - cron: '23 2 * * 2-7'   # daily: registered repositories and security advisories
+    - cron: '23 2 * * 0,2-6'   # daily: registered repositories and security advisories
     - cron: '23 2 * * 1'     # weekly: new models, datasets, papers, documentation
     - cron: '53 2 2 * *'     # monthly: weekly checks plus a report
   workflow_dispatch:

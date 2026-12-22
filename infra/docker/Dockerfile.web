@@ -9,4 +9,6 @@ ENV VITE_API_URL=$VITE_API_URL
 RUN cd apps/web && npm run build
 
 FROM nginxinc/nginx-unprivileged:alpine
+# the base image already runs as this unprivileged user; stated so that scanners can see it
+USER 101
 COPY --from=build /repo/apps/web/dist /usr/share/nginx/html
