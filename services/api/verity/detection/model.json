@@ -1,0 +1,142 @@
+{
+ "version": "verity-detect-2026.12.22",
+ "datasets": [
+  "HC3 (CC BY-SA 4.0)",
+  "RAID sample (MIT)"
+ ],
+ "detectors": {
+  "stylometry": {
+   "version": "stylometry-lr-1",
+   "weights": [
+    0.404743,
+    -0.476182,
+    -0.497658,
+    -0.122196,
+    0.271877,
+    1.004793,
+    -0.266725,
+    0.166665,
+    0.161654,
+    0.279223,
+    -0.517134,
+    -0.181095,
+    0.262758,
+    0.465287,
+    -0.630025,
+    -0.186447,
+    -0.294175,
+    0.057117,
+    -0.528491,
+    -0.180135,
+    3.408365,
+    -0.121282
+   ],
+   "intercept": 0.900226,
+   "means": [
+    3.31030137,
+    0.37127286,
+    4.89536394,
+    0.12843967,
+    0.76735631,
+    0.4070619,
+    0.42915672,
+    0.0472209,
+    0.0035692,
+    0.00106979,
+    0.00482153,
+    0.00698429,
+    0.00116107,
+    0.0009123,
+    0.01088338,
+    0.01335712,
+    0.00223812,
+    0.00428188,
+    0.01166247,
+    0.77861794,
+    0.14170643,
+    0.00393508
+   ],
+   "scales": [
+    0.67709094,
+    0.20832623,
+    0.85003649,
+    0.06763834,
+    0.11743997,
+    0.16672122,
+    0.10290062,
+    0.02673183,
+    0.00750678,
+    0.00439709,
+    0.00824676,
+    0.0159154,
+    0.00282722,
+    0.00316728,
+    0.01963314,
+    0.02500855,
+    0.00620102,
+    0.00712231,
+    0.02364952,
+    0.21012906,
+    0.17473138,
+    0.0545772
+   ],
+   "features": [
+    "mean_sentence_words",
+    "sentence_length_variation",
+    "mean_word_length",
+    "long_word_rate",
+    "lexical_diversity",
+    "hapax_rate",
+    "stopword_rate",
+    "comma_rate",
+    "semicolon_colon_rate",
+    "question_exclaim_rate",
+    "parenthesis_rate",
+    "quote_rate",
+    "transition_rate",
+    "formulaic_rate",
+    "first_person_rate",
+    "second_person_rate",
+    "contraction_rate",
+    "hedge_rate",
+    "digit_rate",
+    "opening_diversity",
+    "repeated_bigram_rate",
+    "uncapitalised_sentence_rate"
+   ],
+   "measured": {
+    "auroc": 0.8441,
+    "measured_on": "validation split"
+   }
+  },
+  "fast-detectgpt": {
+   "version": "distilgpt2-int8/fast-detectgpt-1",
+   "model": "Xenova/distilgpt2 (int8 ONNX)",
+   "slope": 0.707989,
+   "intercept": -0.953515,
+   "max_tokens": 256,
+   "measured": {
+    "auroc": 0.8384,
+    "measured_on": "validation split"
+   }
+  },
+  "perplexity": {
+   "version": "distilgpt2-int8/perplexity-1",
+   "model": "Xenova/distilgpt2 (int8 ONNX)",
+   "slope": 2.793363,
+   "intercept": 10.126633,
+   "max_tokens": 256,
+   "measured": {
+    "auroc": 0.8953,
+    "measured_on": "validation split"
+   }
+  }
+ },
+ "ensemble": {
+  "thresholds": {
+   "low": 0.35,
+   "high": 0.882,
+   "basis": "'elevated' is set at about 2% false positives on validation human texts"
+  }
+ }
+}

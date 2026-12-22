@@ -1,0 +1,56 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: pip install -r services/api/requirements.txt pytest ruff pip-audit
+      - run: ruff check .
+      - run: pytest -q
+      - run: pip-audit -r services/api/requirements.txt
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: apps/web }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+  e2e:
+    needs: [api, web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: pip install -r services/api/requirements.txt
+      - run: npm ci --ignore-scripts && npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npm run e2e
+        working-directory: apps/web
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with: { name: playwright-report, path: apps/web/test-results }
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f infra/docker/Dockerfile.api -t verity-api .
+      - run: |
+          docker run -d -p 7860:7860 --name api verity-api
+          for i in $(seq 1 30); do curl -fs localhost:7860/health && exit 0; sleep 2; done
+          docker logs api; exit 1

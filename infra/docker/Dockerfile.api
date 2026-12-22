@@ -1,0 +1,21 @@
+# VERITY API. Build from the repository root:
+#   docker build -f infra/docker/Dockerfile.api -t verity-api .
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/services/api CORPUS_PATH=/app/var/corpus.sqlite
+WORKDIR /app
+
+COPY services/api/requirements.txt services/api/requirements.txt
+RUN pip install -r services/api/requirements.txt
+
+COPY services/api services/api
+COPY data/corpus data/corpus
+# index the seed corpus at build time so cold starts stay short
+RUN mkdir -p var && python -c "from verity.api.main import build_corpus; print(build_corpus().stats())" \
+    && useradd --uid 1000 --create-home verity && chown -R verity var
+
+USER verity
+EXPOSE 7860
+HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import os,urllib.request;urllib.request.urlopen(f'http://127.0.0.1:{os.getenv(\"PORT\",\"7860\")}/health')"
+CMD ["sh", "-c", "exec uvicorn verity.api.main:app --host 0.0.0.0 --port ${PORT:-7860} --no-access-log"]

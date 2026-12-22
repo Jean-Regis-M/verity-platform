@@ -1,0 +1,36 @@
+[
+ {
+  "identifier": "verity-detector-ensemble",
+  "version": "verity-detect-2026.12.22",
+  "date": "2026-12-22",
+  "training_datasets": [
+   "HC3 (CC BY-SA 4.0)",
+   "RAID sample (MIT)"
+  ],
+  "evaluation_dataset": "held-out split of the same sources, plus TOEFL-91",
+  "evaluation": {
+   "n": 489,
+   "human": 145,
+   "ai": 344,
+   "auroc": 0.927,
+   "precision@0.5": 0.9502,
+   "recall@0.5": 0.8314,
+   "f1@0.5": 0.8868,
+   "tpr@fpr1%": 0.686,
+   "tpr@fpr5%": 0.7674,
+   "ece": 0.1389,
+   "false_positive_rate@elevated": 0.0,
+   "false_positive_rate@0.5": 0.1034,
+   "detection_rate@elevated": 0.1686,
+   "false_negative_rate@0.5": 0.1686
+  },
+  "configuration": {
+   "stylometry": "stylometry-lr-1",
+   "fast-detectgpt": "distilgpt2-int8/fast-detectgpt-1",
+   "perplexity": "distilgpt2-int8/perplexity-1"
+  },
+  "checksum_sha256": "9e3de18d9f655244b6f947fd179e971f13b334350076e8178fbba5739ce8a122",
+  "status": "production",
+  "previous_production": null
+ }
+]

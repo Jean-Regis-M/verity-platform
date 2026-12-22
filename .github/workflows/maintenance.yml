@@ -1,0 +1,41 @@
+# Scheduled upkeep. It only produces artifacts for a human to review:
+# nothing is committed, deployed or promoted automatically.
+name: Maintenance
+on:
+  schedule:
+    - cron: '17 3 * * 1'   # corpus refresh and benchmarks, weekly
+    - cron: '41 4 1 * *'   # detector drift evaluation, monthly
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus-and-benchmarks:
+    if: github.event.schedule != '41 4 1 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: pip install -r services/api/requirements.txt
+      - run: python evaluation/build_corpus.py --out refreshed/seed.jsonl.gz
+      - run: python evaluation/evaluate_engines.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: corpus-and-benchmarks
+          path: |
+            refreshed/
+            data/benchmarks/engine_results.json
+  detector-drift:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 4 1 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: pip install -r services/api/requirements.txt -r evaluation/requirements.txt
+      - run: python evaluation/train_detectors.py --candidate
+      - name: Check the promotion gates (does not commit)
+        run: python evaluation/promote.py promote
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: detector-candidate, path: evaluation/.cache/candidate_*.json, include-hidden-files: true }

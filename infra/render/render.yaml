@@ -1,0 +1,14 @@
+# Render Blueprint for the API (free plan).
+services:
+  - type: web
+    name: verity-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/docker/Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://jean-regis-m.github.io
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip

@@ -1,0 +1,23 @@
+# Self-hosted VERITY for private networks:  docker compose up --build
+# Then open http://localhost:8080
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.api
+    environment:
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    ports: ["127.0.0.1:8000:7860"]
+    read_only: true
+    tmpfs: ["/tmp", "/app/var:uid=1000"]
+    security_opt: ["no-new-privileges:true"]
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.web
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports: ["127.0.0.1:8080:8080"]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [api]

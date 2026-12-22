@@ -1,0 +1,59 @@
+{
+ "similarity": {
+  "corpus_documents": 80,
+  "cases": 50,
+  "results": [
+   {
+    "kind": "verbatim",
+    "recall": 1.0,
+    "precision": 1.0,
+    "median_ms": 551.2
+   },
+   {
+    "kind": "light word substitutions",
+    "recall": 1.0,
+    "precision": 1.0,
+    "median_ms": 407.7
+   },
+   {
+    "kind": "clause reordering",
+    "recall": 1.0,
+    "precision": 1.0,
+    "median_ms": 382.3
+   }
+  ],
+  "unrelated_text_false_alarms": 0
+ },
+ "rewriting": {
+  "cases": 10,
+  "results": [
+   {
+    "name": "Rewrite runs (10 passages \u00d7 5 objectives)",
+    "value": "50"
+   },
+   {
+    "name": "Runs that changed the text",
+    "value": "44/50"
+   },
+   {
+    "name": "Runs with no failed preservation check",
+    "value": "50/50"
+   },
+   {
+    "name": "Protected spans kept byte for byte",
+    "value": "30/30"
+   },
+   {
+    "name": "Edits proposed",
+    "value": "100"
+   }
+  ]
+ },
+ "peak_python_memory_mb": 52.5,
+ "latency": {
+  "words": 1055,
+  "rewrite_median_ms": 598.5,
+  "ai_analysis_median_ms": 35.3
+ },
+ "machine": "Windows AMD64, Intel64 Family 6 Model 142 Stepping 10, GenuineIntel"
+}

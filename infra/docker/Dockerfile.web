@@ -1,0 +1,12 @@
+FROM node:24-alpine AS build
+WORKDIR /repo
+COPY apps/web/package*.json apps/web/
+RUN cd apps/web && npm ci --ignore-scripts
+COPY apps/web apps/web
+COPY data/benchmarks data/benchmarks
+ARG VITE_API_URL=http://localhost:8000
+ENV VITE_API_URL=$VITE_API_URL
+RUN cd apps/web && npm run build
+
+FROM nginxinc/nginx-unprivileged:alpine
+COPY --from=build /repo/apps/web/dist /usr/share/nginx/html
