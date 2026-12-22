@@ -2,6 +2,7 @@
 import { api, ApiError, fixOffsets, type DetectionResult, type Finding as ApiFinding, type SimilarityResult } from './api'
 import { checkCitations, type CitationReport } from './citations'
 import { lint } from './harper'
+import { falseAlarm, vocabulary } from './noise'
 import { chunks, type Chunk, type Paper } from './paper'
 import { countWords, splitSentences } from './text'
 
@@ -147,6 +148,9 @@ export async function analysePaper(paper: Paper, options: Options, signal: Abort
   }
 
   let grammar = options.grammar
+  const words = vocabulary(text)
+  const hidden = new Map<string, number>()
+  const alerts = new Map<string, { finding: PaperFinding; times: number }>()
   const seenSources = new Set<string>()
   for (const [n, piece] of pieces.entries()) {
     signal.throwIfAborted()
@@ -166,9 +170,20 @@ export async function analysePaper(paper: Paper, options: Options, signal: Abort
     if (grammar) {
       try {
         for (const s of await lint(piece.text)) {
-          // placeholders for maths and citations would be reported as misspellings
-          if (/^X\d+$/.test(s.problem)) continue
+          const reason = falseAlarm(s, piece.text, words, paper.format === 'PDF')
+          if (reason) {
+            hidden.set(reason, (hidden.get(reason) ?? 0) + 1)
+            continue
+          }
+          // the same alert on the same words is one finding, however often it occurs
+          const key = `${s.kind}|${s.problem}|${s.message}`
+          const same = alerts.get(key)
+          if (same) {
+            same.times++
+            continue
+          }
           add({ blockId: locate(piece, s.start).id, category: 'grammar', severity: s.kind === 'Spelling' ? 'medium' : 'low', excerpt: s.problem, explanation: s.message, evidence: `Harper: ${s.kind}`, action: s.replacements.map((r) => r.label).join(', ') || 'Review the wording', confidence: 'rule-based' })
+          alerts.set(key, { finding: out.findings[out.findings.length - 1], times: 1 })
         }
       } catch (error) {
         grammar = false
@@ -209,6 +224,10 @@ export async function analysePaper(paper: Paper, options: Options, signal: Abort
     }
   }
 
+  for (const { finding, times } of alerts.values()) if (times > 1) finding.explanation += ` (occurs ${times} times)`
+  const hiddenTotal = [...hidden.values()].reduce((n, v) => n + v, 0)
+  if (hiddenTotal)
+    out.limitations.push(`${hiddenTotal} grammar alerts were hidden as likely false alarms (${[...hidden].map(([reason, n]) => `${reason}: ${n}`).join(', ')}). A real error can be among them.`)
   for (const issue of out.citations.issues) {
     if (issue.kind === 'missing DOI') continue
     add({ blockId: issue.blockId ?? '', category: 'citation', severity: issue.severity, excerpt: '', explanation: issue.detail, evidence: issue.kind, action: 'Check the citation and the reference list', confidence: paper.latex ? 'exact key check' : 'pattern match' })

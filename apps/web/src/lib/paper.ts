@@ -1,4 +1,5 @@
 /** Turn a document (PDF, Word, text, Markdown, LaTeX or a LaTeX ZIP) into sections and paragraphs. All in the browser. */
+import { stripFurniture } from './noise'
 import { paragraphs as latexParagraphs, parseBib, parseLatex, type Latex } from './latex'
 import { countWords } from './text'
 
@@ -49,10 +50,15 @@ function headingOf(line: string): PaperSection | null {
 export function structure(name: string, format: string, pages: string[]): Paper {
   const sections: PaperSection[] = [{ title: 'Opening', level: 1 }]
   const blocks: Block[] = []
+  const hyphenated = new Set((pages.join('\n').match(/\p{L}+-\p{L}+/gu) ?? []).map((w) => w.toLowerCase()))
   let buffer: string[] = []
   let where = ''
   const flush = () => {
-    const text = buffer.join(' ').replace(/(\p{Ll})- (?=\p{Ll})/gu, '$1').trim()
+    // a word split at a line end keeps its hyphen if the document writes it with one elsewhere
+    const text = buffer
+      .join(' ')
+      .replace(/(\p{L}*\p{Ll})- (\p{Ll}+)/gu, (_, a: string, b: string) => (hyphenated.has(`${a}-${b}`.toLowerCase()) ? `${a}-${b}` : a + b))
+      .trim()
     if (text) blocks.push({ id: `p${blocks.length + 1}`, section: sections.length - 1, text, where })
     buffer = []
   }
@@ -128,7 +134,7 @@ function inReadingOrder(files: Map<string, string>): { name: string; source: str
 
 export async function readZip(data: ArrayBuffer): Promise<{ files: { name: string; source: string }[]; bib: string; all: Map<string, string> }> {
   const { default: JSZip } = await import('jszip')
-  const zip = await JSZip.loadAsync(data)
+  const zip = await JSZip.loadAsync(data).catch(unreadable('ZIP'))
   const entries = Object.values(zip.files).filter((f) => !f.dir)
   if (entries.length > MAX_ENTRIES) throw new Error(`The archive has more than ${MAX_ENTRIES} files.`)
   const text = new Map<string, string>()
@@ -172,6 +178,10 @@ async function docxText(data: ArrayBuffer): Promise<string> {
     .join('\n\n')
 }
 
+const unreadable = (kind: string) => (): never => {
+  throw new Error(`This ${kind} file could not be read. It may be damaged, incomplete or password protected. Try saving it again.`)
+}
+
 export async function readPaper(files: File[]): Promise<Paper> {
   const size = files.reduce((n, f) => n + f.size, 0)
   if (size > MAX_UPLOAD) throw new Error('Uploads are limited to 20 MB.')
@@ -184,14 +194,16 @@ export async function readPaper(files: File[]): Promise<Paper> {
   const magic = new TextDecoder().decode(await main.slice(0, 4).arrayBuffer())
   let paper: Paper
   if (magic === '%PDF') {
-    const pages = await pdfPages(await main.arrayBuffer())
-    paper = structure(name, 'PDF', pages)
+    const pages = await pdfPages(await main.arrayBuffer()).catch(unreadable('PDF'))
+    const clean = stripFurniture(pages)
+    paper = structure(name, 'PDF', clean.pages)
+    if (clean.removed) paper.notes.push(`${clean.removed} repeated page headers, footers and page numbers were left out.`)
     if (paper.words < 20 * pages.length) paper.notes.push('Little text was found. Scanned pages are images and need OCR, which is not available here.')
   } else if (magic.startsWith('PK') && extension === 'zip') {
     const zip = await readZip(await main.arrayBuffer())
     paper = latexPaper(name, zip.files, [zip.bib, bib].join('\n'), 'LaTeX project (ZIP)')
   } else if (magic.startsWith('PK') && extension === 'docx') {
-    paper = structure(name, 'Word', [await docxText(await main.arrayBuffer())])
+    paper = structure(name, 'Word', [await docxText(await main.arrayBuffer()).catch(unreadable('Word'))])
     paper.blocks.forEach((b) => (b.where = `paragraph ${b.id.slice(1)}`))
   } else if (extension === 'tex') {
     const tex = await Promise.all(files.filter((f) => /\.tex$/i.test(f.name)).map(async (f) => ({ name: f.name, source: await f.text() })))

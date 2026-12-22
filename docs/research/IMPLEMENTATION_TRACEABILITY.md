@@ -7,6 +7,7 @@
 | Block rewrites that change numbers, citations, negation, certainty, cause, scope, comparison or names | Pauli et al.: similarity metrics miss content loss | `lib/preservation.ts` | `lib/paper.test.ts` |
 | Rewrite only prose in LaTeX and prove protected syntax is unchanged | Requirement | `lib/latex.ts` | `lib/paper.test.ts`, `e2e/research.spec.ts` |
 | Claims are quoted from the paper, never generated | Requirement: no invented contributions | `lib/ledger.ts` | `lib/paper.test.ts` |
+| Hide grammar alerts that are very likely false (names, identifiers, tables, PDF layout) and say how many | On one paper the checker raised 523 alerts, mostly on technical names and layout; 48 after filtering. Not a measured precision: real errors can be hidden | `lib/noise.ts` | `lib/noise.test.ts` |
 
 ## What is not built, and why
 
