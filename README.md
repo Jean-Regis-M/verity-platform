@@ -18,6 +18,8 @@ their uncertainty. No account, no analytics, and it runs at no hosting cost.
 
 ![Writing workspace](docs/screenshots/writing-workspace.png)
 
+**Also on Hugging Face:** https://huggingface.co/spaces/regismukiza/verity (rebuild with `infra/huggingface/static/build.sh`).
+
 ## What it does
 
 Paste, type or open a document on the home page or in any tool. Plagiarism and AI-content results can be downloaded as Word, web page or PDF reports, and improved text has a copy button.
