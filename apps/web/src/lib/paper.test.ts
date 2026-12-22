@@ -51,6 +51,11 @@ describe('LaTeX protection', () => {
     expect(escapeReplacement('50% & more')).toBe('50\\% \\& more')
   })
 
+  it('escapes special characters and never accepts a backslash that could undo the escaping', () => {
+    expect(escapeReplacement('#1_a 100% 😀')).toBe('\\#1\\_a 100\\% 😀')
+    for (const text of ['\\', '\\%', 'a\\\\% b', '{', '}', '$', '^', '~']) expect(escapeReplacement(text)).toBeNull()
+  })
+
   it('reports broken structure', () => {
     expect(parseLatex('text } more').problems.join()).toContain('Unmatched }')
     expect(parseLatex('\\textbf{open').problems.join()).toContain('not closed')

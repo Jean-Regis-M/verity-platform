@@ -245,8 +245,9 @@ export function toSourceEdit(paragraph: Paragraph, edit: Edit): Edit | null {
 
 /** New text may not introduce LaTeX syntax. Characters such as % are escaped. */
 export function escapeReplacement(text: string): string | null {
+  // backslashes are refused here, so the ones added below can never combine with one from the input
   if (/[\\{}$^~]/.test(text)) return null
-  return text.replace(/[%&#_]/g, '\\$&')
+  return Array.from(text, (c) => ('%&#_'.includes(c) ? `\\${c}` : c)).join('')
 }
 
 const protectedRuns = (doc: Latex) => {
