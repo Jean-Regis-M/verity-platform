@@ -18,3 +18,4 @@ playwright-report/
 *.log
 .hawk/
 .claude/
+*.tsbuildinfo
