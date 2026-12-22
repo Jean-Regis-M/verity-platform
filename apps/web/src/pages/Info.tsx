@@ -32,6 +32,7 @@ export function Privacy() {
       </Section>
       <Section title="Sent to third parties">
         <p>Only when “Search public sources” is on: up to four short queries made of words from your text are sent to Wikipedia, OpenAlex, Crossref and arXiv. Turn it off for confidential work.</p>
+        <p>The research paper analyzer reads your file in the browser and sends its text in pieces to the VERITY server. “Verify DOIs” sends only the DOIs in your reference list to Crossref.</p>
         <p>Model downloads contact Hugging Face and jsDelivr; your text is not included.</p>
       </Section>
       <Section title="Your controls">

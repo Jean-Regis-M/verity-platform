@@ -45,6 +45,21 @@ PDF. Improved text can be copied with one button.
 
 ![AI-content result with uncertainty, signals, report download and limitations](docs/screenshots/ai-analysis.png)
 
+### Research paper analyzer and LaTeX workspace
+
+- Upload a PDF, Word, text, Markdown, `.tex` with `.bib`, or a `.zip` of a LaTeX project (up to 20 MB). The file is read in your browser.
+- AI-associated signals, similarity, writing, grammar and citation findings, **section by section**, each linked to its place in the document.
+- A **contribution ledger** of the claims the authors announce, and checks for unsupported summary figures, strong wording and repeated sentences.
+- **Revision with a preservation lock**: a change that would alter a number, citation, negation, degree of certainty, cause, scope, comparison or name is blocked. You accept or reject the rest.
+- **LaTeX stays intact**: maths, citations, labels, references and commands are byte-identical after revision.
+- Reports in PDF, Word, web page, JSON and CSV.
+
+The limits are listed in [docs/research/IMPLEMENTATION_TRACEABILITY.md](docs/research/IMPLEMENTATION_TRACEABILITY.md): the ledger does not understand a paper, LaTeX is not compiled, and scanned PDFs are not read.
+
+![Research paper analyzer](docs/screenshots/paper-analyzer.png)
+![Revision with the preservation lock](docs/screenshots/revision.png)
+![LaTeX workspace](docs/screenshots/latex-workspace.png)
+
 ### Writing tools
 
 ![Humanizer showing the original beside the improved text](docs/screenshots/humanizer.png)
@@ -216,6 +231,8 @@ cd apps/web && npm test && npm run build && npm run e2e
 [Sources](docs/SOURCES.md) ·
 [Licensing](docs/LICENSING.md) ·
 [Milestones](docs/MILESTONES.md)
+
+The papers behind these choices, and how deeply each was read, are in [docs/research/LITERATURE_REVIEW.md](docs/research/LITERATURE_REVIEW.md).
 
 ## Licence
 

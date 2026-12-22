@@ -22,9 +22,11 @@
     "diff": "^9.0.0",
     "docx": "^9.19.0",
     "harper.js": "^3.2.0",
+    "jszip": "^3.10.2",
     "lucide-react": "^1.95.0",
     "mammoth": "^1.13.1",
     "pdfjs-dist": "^6.5.438",
+    "pdfmake": "^0.2.23",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8"
@@ -32,6 +34,7 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/pdfmake": "^0.2.13",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",

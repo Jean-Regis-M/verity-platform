@@ -8,7 +8,7 @@ function csp(apiUrl: string): Plugin {
   const policy = [
     "default-src 'self'",
     "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net",
-    `connect-src 'self' data: blob: ${new URL(apiUrl).origin} https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net`,
+    `connect-src 'self' data: blob: ${new URL(apiUrl).origin} https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://api.crossref.org`,
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",

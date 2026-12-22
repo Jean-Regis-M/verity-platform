@@ -1,5 +1,5 @@
 import {
-  BookOpen, Code, FileSearch, FlaskConical, Gauge, GitCompare, GraduationCap, History, Menu, Moon, PenLine, Settings, ShieldCheck, Shuffle,
+  BookOpen, Code, FileSearch, FlaskConical, Gauge, GitCompare, GraduationCap, History, Menu, Microscope, Moon, PenLine, Settings, ShieldCheck, Shuffle, Sigma,
   Sparkles, Sun, UserRound, X,
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
@@ -13,6 +13,8 @@ const Humanize = lazy(() => import('./pages/Humanize'))
 const Originality = lazy(() => import('./pages/Originality'))
 const Analysis = lazy(() => import('./pages/Analysis'))
 const Compare = lazy(() => import('./pages/Compare'))
+const PaperPage = lazy(() => import('./pages/Paper'))
+const LatexPage = lazy(() => import('./pages/Latex'))
 const manage = () => import('./pages/Manage')
 const info = () => import('./pages/Info')
 const ProfilePage = lazy(() => manage().then((m) => ({ default: m.ProfilePage })))
@@ -24,12 +26,14 @@ const Docs = lazy(() => info().then((m) => ({ default: m.Docs })))
 
 const NAV = [
   ['Check', [
+    ['/paper', 'Research paper analyzer', Microscope],
     ['/originality', 'Plagiarism checker', FileSearch],
     ['/analysis', 'AI-content detector', Gauge],
     ['/compare', 'Document comparison', GitCompare],
   ]],
   ['Write', [
     ['/write', 'Grammar and style', PenLine],
+    ['/latex', 'LaTeX workspace', Sigma],
     ['/humanize', 'Humanizer', Sparkles],
     ['/humanize?goal=paraphrase', 'Paraphraser', Shuffle],
     ['/humanize?goal=academic', 'Academic assistant', GraduationCap],
@@ -109,6 +113,8 @@ function Shell() {
               <Route path="/originality" element={<Originality />} />
               <Route path="/analysis" element={<Analysis />} />
               <Route path="/compare" element={<Compare />} />
+              <Route path="/paper" element={<PaperPage />} />
+              <Route path="/latex" element={<LatexPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/history" element={<HistoryPage />} />
               <Route path="/settings" element={<SettingsPage theme={theme} toggleTheme={toggleTheme} />} />
