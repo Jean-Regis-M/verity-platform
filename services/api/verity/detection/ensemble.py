@@ -20,6 +20,7 @@ from .features import FEATURES, vector
 
 MODEL_PATH = Path(__file__).with_name("model.json")
 MIN_WORDS = 80
+LONG_WORDS = 1000  # above this a document is never labelled "elevated"
 
 LIMITATIONS = [
     "A score is a statistical signal, not proof of who wrote a text, and must not be used alone to allege misconduct.",
@@ -153,6 +154,10 @@ def analyse(text: str, browser_scores: dict[str, float] | None = None, model: di
         # one signal alone raised false alarms in evaluation, so it never yields "elevated"
         label, reasons = "mixed", ["One detector leans towards AI, which is not enough to conclude anything."]
         probability = None
+    elif probability >= thresholds["high"] and n_words > LONG_WORDS:
+        # evaluation/fulltext_eval.py: whole human-written papers and theses often score above the threshold
+        label, probability = "mixed", None
+        reasons = ["The detectors were not validated on text this long, so no conclusion is drawn. Check one section at a time."]
     elif probability >= thresholds["high"]:
         label = "elevated"
     elif probability <= thresholds["low"]:
@@ -161,6 +166,8 @@ def analyse(text: str, browser_scores: dict[str, float] | None = None, model: di
         label = "mixed"
     if len(usable) == 1:
         reasons.append("Only one detector ran. Enable the in-browser language model for a second, independent signal.")
+    if n_words > LONG_WORDS:
+        reasons.append("Scores for long documents are unreliable: human-written papers and theses often score high.")
     if MIN_WORDS <= n_words < 200:
         reasons.append("Short texts give unstable scores.")
 
@@ -185,7 +192,7 @@ def analyse(text: str, browser_scores: dict[str, float] | None = None, model: di
             }[label],
             "score": None if probability is None else round(probability, 3),
             "disagreement": round(spread, 3),
-            "uncertainty": "high" if label in {"mixed", "insufficient", "unsupported"} or n_words < 200 or len(usable) < 2 else "moderate",
+            "uncertainty": "high" if label in {"mixed", "insufficient", "unsupported"} or n_words < 200 or n_words > LONG_WORDS or len(usable) < 2 else "moderate",
             "reasons": reasons,
         },
         "detectors": [asdict(r) for r in results],
