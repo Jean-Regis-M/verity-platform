@@ -1,4 +1,4 @@
-# Security assessment, 22 December 2026
+# Security assessment, 23 December 2026
 
 Local testing with synthetic data. This is not a penetration test and no deployed system was scanned or attacked.
 
@@ -38,6 +38,10 @@ The semgrep run scanned tracked files only, so files added in this change are co
 | S4 | CSP allows `style-src 'unsafe-inline'` | Medium | `apps/web/vite.config.ts` | **Accepted.** Inline style attributes are used by the interface; scripts are not affected. |
 | S5 | No `X-Content-Type-Options` on the web files | Low | Static hosting (observed on the local preview server) | **Open**, same remedy as S3. The API sends it. Deployed headers were not checked. |
 | S6 | bandit medium: XML parsing of arXiv replies (2), string-built SQL (1), one further parser or request warning | Medium (tool) | `intelligence/adapters.py`, `similarity/providers.py`, `similarity/corpus.py`, evaluation scripts | **Reviewed.** Replies with DOCTYPE or ENTITY are rejected before parsing; the SQL f-string inserts only `?` placeholders. |
+| S8 | CodeQL high `py/polynomial-redos`: sentence splitting. 40,000 full stops took 153 s to split and 326 s in writing analysis | High (availability) | `text.py` | **Fixed**, retest under 0.5 s; test added. Live until this change is deployed. |
+| S9 | CodeQL high `py/polynomial-redos`: list detection. 39,000 blank lines took 108 s | High (availability) | `writing/analyze.py` | **Fixed**, retest under 0.5 s; test added. Live until deployed. |
+| S10 | CodeQL high `js/incomplete-sanitization` | Reported high | `apps/web/src/lib/latex.ts` | **False positive.** The line above rejects any text containing a backslash. Left open on GitHub. |
+| S11 | Trivy configuration check failed the first CI run: web container did not state a non-root user | High (tool) | `infra/docker/Dockerfile.web` | **Fixed** in commit 301b12a; later runs pass. |
 | S7 | ZAP informational: suspicious comment in the built bundle, user-agent fuzzing, single-page app notice | Info | Web and API | No action. |
 
 ## Severity policy
@@ -54,7 +58,7 @@ A finding is suppressed only in code, next to the line, with the reason. Scanner
 
 `.github/workflows/security.yml` runs on every push and pull request and weekly: gitleaks (redacted), bandit, semgrep, CodeQL, OSV-Scanner (report only), Trivy on configuration and the API image, `tests/security`, and a ZAP API scan of a local container. `pip-audit` and `npm audit` run in `ci.yml`.
 
-**It has not run yet.** It is unpushed, and CodeQL, Trivy and the container scans were not run locally (no local run of those tools was made). The pinned image tags and the Trivy digest were confirmed to exist.
+**It has run on GitHub.** All six jobs passed on commit 3d67132 ([run](https://github.com/Jean-Regis-M/verity-platform/actions/runs/51176172599)); the first run, on 3eb6210, failed on S11. A passing CodeQL job does not mean no alerts: it reports them on the code scanning page, where S8 to S10 appeared.
 
 ## Limitations and next actions
 
@@ -62,4 +66,4 @@ A finding is suppressed only in code, next to the line, with the reason. Scanner
 - The active scan took about one minute on a small API; rate limiting was raised for it and is tested separately.
 - StackHawk was not used: no API key.
 - Infrastructure of the public hosts (GitHub Pages, Hugging Face, Render) was not assessed.
-- Next: push, read the first CI run, and fix what CodeQL and Trivy report.
+- Next: push this change, confirm CodeQL closes S8 and S9, and check code scanning after each push.

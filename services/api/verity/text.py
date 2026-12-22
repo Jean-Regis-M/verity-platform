@@ -30,7 +30,7 @@ _ABBREVIATIONS = frozenset(
     "inc ltd co approx dept univ est jan feb mar apr jun jul aug sep sept oct nov dec".split()
 )
 
-_SENTENCE_END = re.compile(r"[.!?…]+[\"'”’)\]]*(?=\s|$)|\n[ \t]*\n|\n(?=\s*(?:[-*•]|\d+[.)]|#)\s)")
+_SENTENCE_END = re.compile(r"(?<![.!?…])[.!?…]+[\"'”’)\]]*(?=\s|$)|\n[ \t]*\n|\n(?=[^\S\n]*(?:[-*•]|\d+[.)]|#)\s)")
 _WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*")
 
 

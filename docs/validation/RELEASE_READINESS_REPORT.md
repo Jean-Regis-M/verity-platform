@@ -1,4 +1,4 @@
-# Release readiness, 22 December 2026
+# Release readiness, 23 December 2026
 
 Test counts and each check: [TEST_EXECUTION_LEDGER.md](TEST_EXECUTION_LEDGER.md). There is no overall pass percentage for release: each function is decided on its own.
 
@@ -17,10 +17,14 @@ Test counts and each check: [TEST_EXECUTION_LEDGER.md](TEST_EXECUTION_LEDGER.md)
 ## Release blockers for that claim
 
 1. The detector failed five of seven criteria.
-2. No academic data beyond research abstracts; none with mixed or AI-assisted authorship.
-3. No dynamic security scan (no StackHawk API key).
-4. No screen-reader or contrast audit, no code-coverage figure, no load test of the deployed host.
+2. On 224 human-written full papers and theses, 85 scored over the AI threshold as whole documents (17 of 24 theses). No human-revised AI text has been tested.
+3. The screen-reader audit is incomplete.
+4. The deployed API still has two slow-input faults until the fix is pushed and deployed. No code-coverage figure; no load test of the deployed host.
 5. One unexplained dropped connection under local load.
+
+## Stage
+
+**Ready for controlled staging, not for release of the academic-integrity claim.** The editing, checking and similarity functions above pass their local checks; the AI-writing signal stays experimental. See [SECURITY_ASSESSMENT.md](SECURITY_ASSESSMENT.md), [ACCESSIBILITY_AUDIT.md](ACCESSIBILITY_AUDIT.md) and [ACADEMIC_DATASET_COVERAGE.md](ACADEMIC_DATASET_COVERAGE.md).
 
 ## Security and privacy
 

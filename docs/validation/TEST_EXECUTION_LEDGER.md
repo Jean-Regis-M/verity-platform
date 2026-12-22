@@ -3,7 +3,7 @@
 Generated from `data/validation/ledger.json`; edit that file, not this one.
 Run 2026-12-22, software 2026.12.3, detector verity-detect-2026.12.22.
 
-**Completion** 44 of 55 checks run (80%). **Pass rate** 33 of 44 run (75%). Blocked 4, not tested 4, not applicable 3; none of these counts as passed.
+**Completion** 47 of 55 checks run (85%). **Pass rate** 34 of 47 run (72%). Blocked 2, not tested 3, not applicable 3; none of these counts as passed.
 
 ## Phase 0: Environment and reproducibility
 
@@ -48,7 +48,7 @@ Run 2026-12-22, software 2026.12.3, detector verity-detect-2026.12.22.
 | Id | Check | Input | Expected | Actual | Status | Correction and retest |
 |---|---|---|---|---|---|---|
 | P4-01 | Baseline on research abstracts | 250 human, 293 machine, held out | Recorded metrics | Recorded: ROC-AUC 0.83 with browser model, 0.80 without | Passed |  |
-| P4-02 | Baseline on other academic document types | Essays, theses, full papers, methods sections | Recorded metrics | No licensed, provenance-documented dataset was assembled | Blocked |  |
+| P4-02 | Baseline on other academic document types | Essays, theses, full papers, methods sections | Recorded metrics | 224 human-written full papers and theses: 85 scored over the AI threshold as whole documents (theses 17 of 24); 4.4% of 5657 passages | Failed | Documents over 1000 words are never labelled elevated; Unit test passes; the score itself is unchanged |
 
 ## Phase 5: Academic calibration
 
@@ -70,7 +70,7 @@ Run 2026-12-22, software 2026.12.3, detector verity-detect-2026.12.22.
 | P6-01 | PDF-style line breaks | 150 test abstracts | Label stable | Label changed on 25% with browser model, 7% without. Paper uploads join lines before scoring; pasted text does not. | Failed |  |
 | P6-02 | Citations and formulae inserted | 150 test abstracts | Label stable | Label changed on 6 to 10% | Failed |  |
 | P6-03 | Curly quotation marks | 150 test abstracts | Label stable | No change | Passed |  |
-| P6-04 | AI-edited, translated and mixed-authorship text | Verified mixed-origin samples | Measured behaviour | No dataset with documented provenance | Blocked |  |
+| P6-04 | AI-edited, translated and mixed-authorship text | Verified mixed-origin samples | Measured behaviour | Small local models only: 31% of AI passages, 13% of AI-edited and 2.5% of alternating passages over the threshold. Revised-AI text and translation not tested | Failed |  |
 | P6-05 | Unseen newer models and other languages | New generators | Measured behaviour | Not tested; non-English text is declined | Not tested |  |
 
 ## Phase 7: Similarity
@@ -100,7 +100,7 @@ Run 2026-12-22, software 2026.12.3, detector verity-detect-2026.12.22.
 
 | Id | Check | Input | Expected | Actual | Status | Correction and retest |
 |---|---|---|---|---|---|---|
-| P10-01 | Complete journeys in a browser | Playwright suite, local build | All pass | 19 passed, 1 skipped (screenshot capture), local build with a local API | Passed |  |
+| P10-01 | Complete journeys in a browser | Playwright suite, local build | All pass | 25 passed, local build with a local API (screenshot capture excluded) | Passed |  |
 
 ## Phase 11: Performance and load
 
@@ -115,10 +115,10 @@ Run 2026-12-22, software 2026.12.3, detector verity-detect-2026.12.22.
 
 | Id | Check | Input | Expected | Actual | Status | Correction and retest |
 |---|---|---|---|---|---|---|
-| P12-01 | Request limits, errors, logging, ingestion token, CORS | tests/integration/test_api.py | All pass | 12 tests pass | Passed |  |
+| P12-01 | Request limits, errors, logging, ingestion token, CORS | tests/integration/test_api.py | All pass | Hostile-request tests in tests/security pass | Passed | Three slow inputs were fixed (rewrite, sentence splitting, list detection); Each under 3 s; were 19 to 326 s |
 | P12-02 | Rate limit on the deployed API | 70 requests, then spoofed forwarding headers | 429 after the limit; spoofing does not reset it | 60 accepted, 10 refused; spoofed requests refused | Passed |  |
 | P12-03 | Markup in a document | Script and image-error markup | Shown as text, never run | Shown as text | Passed |  |
-| P12-04 | Dynamic security scan | HawkScan | No high findings | No StackHawk API key, so no scan ran | Blocked |  |
+| P12-04 | Dynamic security scan | HawkScan | No high findings | OWASP ZAP 2.17.1 on the local API and web build: 1 high (false positive), 3 medium, 1 low. Header findings on static hosting stay open | Passed |  |
 | P12-05 | Authentication and user isolation | Accounts | Isolation verified | VERITY has no accounts and stores no documents on the server | Not applicable |  |
 
 ## Phase 13: Frontend and usability
@@ -127,7 +127,7 @@ Run 2026-12-22, software 2026.12.3, detector verity-detect-2026.12.22.
 |---|---|---|---|---|---|---|
 | P13-01 | Phone, tablet and desktop layout; named controls | Every page at three widths | No sideways scroll or unnamed control | One unnamed file input on the Write page | Passed | Added an accessible name; No problems found |
 | P13-02 | Keyboard reach | Research paper page | Controls reachable by Tab | 22 distinct stops | Passed |  |
-| P13-03 | Screen reader and contrast audit | Manual or automated audit | No critical issues | Not run | Not tested |  |
+| P13-03 | Screen reader and contrast audit | Manual or automated audit | No critical issues | Contrast checked in the browser on 16 routes, light and dark. NVDA run stopped part way; most workflows not heard | Blocked | Page changes now move focus to the heading and set the title; Browser test passes |
 
 ## Phase 14: Release qualification
 

@@ -56,7 +56,7 @@ def human() -> dict:
     documents, sections, chunks, labels = [], [], [], Counter()
     for path in sorted((CACHE / "fulltext").glob("*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
-        meta = {"type": d["type"], "discipline": d["discipline"]}
+        meta = {"type": d["type"], "discipline": d["discipline"].split(",")[0]}  # first HAL domain code
         text = "\n\n".join(s["text"] for s in d["sections"])
         value, label = score(text)
         if value is None:

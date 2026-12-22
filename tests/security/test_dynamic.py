@@ -61,8 +61,8 @@ def test_size_limits(server):
     assert chunked.status_code == 413
 
 
-@pytest.mark.parametrize("text", ["a" * 40_000, "(" * 40_000, "a. " * 13_000, "“" * 40_000, "[1," * 13_000, " ".join(["the"] * 10_000)],
-                         ids=["long-word", "parentheses", "many-sentences", "quotes", "citations", "repeats"])
+@pytest.mark.parametrize("text", ["a" * 40_000, "(" * 40_000, "a. " * 13_000, "“" * 40_000, "[1," * 13_000, " ".join(["the"] * 10_000), "." * 39_999 + "x", "word " * 100 + "\n" * 39_000 + "x"],
+                         ids=["long-word", "parentheses", "many-sentences", "quotes", "citations", "repeats", "dot-run", "blank-lines"])
 def test_pathological_text_finishes_quickly(server, text):
     client, _ = server
     for path in ("/v1/writing/analyze", "/v1/rewrite", "/v1/ai-detection/check", "/v1/similarity/check"):

@@ -1,0 +1,418 @@
+{
+ "detector": "stylometry",
+ "version": "stylometry-lr-1",
+ "threshold": 0.882,
+ "human_corpus": {
+  "note": "All text is human-written (published before 2022), so every passage over the threshold is a false alarm.",
+  "documents": {
+   "all": {
+    "n": 224,
+    "over_threshold": 85,
+    "share": 0.3795,
+    "interval_95": [
+     0.3185,
+     0.4445
+    ]
+   },
+   "by_type": {
+    "full paper": {
+     "n": 200,
+     "over_threshold": 68,
+     "share": 0.34,
+     "interval_95": [
+      0.2779,
+      0.4081
+     ]
+    },
+    "thesis": {
+     "n": 24,
+     "over_threshold": 17,
+     "share": 0.7083,
+     "interval_95": [
+      0.5083,
+      0.8509
+     ]
+    }
+   },
+   "by_discipline": {
+    "computing": {
+     "n": 40,
+     "over_threshold": 22,
+     "share": 0.55,
+     "interval_95": [
+      0.3983,
+      0.6929
+     ]
+    },
+    "engineering": {
+     "n": 40,
+     "over_threshold": 20,
+     "share": 0.5,
+     "interval_95": [
+      0.352,
+      0.648
+     ]
+    },
+    "environment": {
+     "n": 40,
+     "over_threshold": 6,
+     "share": 0.15,
+     "interval_95": [
+      0.0706,
+      0.2907
+     ]
+    },
+    "info": {
+     "n": 7,
+     "over_threshold": 5,
+     "share": 0.7143,
+     "interval_95": [
+      0.3589,
+      0.9178
+     ]
+    },
+    "math": {
+     "n": 2,
+     "over_threshold": 1,
+     "share": 0.5,
+     "interval_95": [
+      0.0945,
+      0.9055
+     ]
+    },
+    "medicine": {
+     "n": 40,
+     "over_threshold": 7,
+     "share": 0.175,
+     "interval_95": [
+      0.0875,
+      0.3195
+     ]
+    },
+    "phys": {
+     "n": 1,
+     "over_threshold": 1,
+     "share": 1.0,
+     "interval_95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "scco": {
+     "n": 1,
+     "over_threshold": 1,
+     "share": 1.0,
+     "interval_95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "shs": {
+     "n": 2,
+     "over_threshold": 1,
+     "share": 0.5,
+     "interval_95": [
+      0.0945,
+      0.9055
+     ]
+    },
+    "social science": {
+     "n": 40,
+     "over_threshold": 13,
+     "share": 0.325,
+     "interval_95": [
+      0.2008,
+      0.4798
+     ]
+    },
+    "spi": {
+     "n": 11,
+     "over_threshold": 8,
+     "share": 0.7273,
+     "interval_95": [
+      0.4343,
+      0.9025
+     ]
+    }
+   },
+   "labels_shown_to_a_user": {
+    "mixed": 212,
+    "no-strong-signal": 12
+   }
+  },
+  "sections": {
+   "by_section": {
+    "abstract": {
+     "n": 203,
+     "over_threshold": 4,
+     "share": 0.0197,
+     "interval_95": [
+      0.0077,
+      0.0496
+     ]
+    },
+    "conclusion": {
+     "n": 137,
+     "over_threshold": 13,
+     "share": 0.0949,
+     "interval_95": [
+      0.0563,
+      0.1556
+     ]
+    },
+    "discussion": {
+     "n": 135,
+     "over_threshold": 10,
+     "share": 0.0741,
+     "interval_95": [
+      0.0407,
+      0.131
+     ]
+    },
+    "introduction": {
+     "n": 197,
+     "over_threshold": 12,
+     "share": 0.0609,
+     "interval_95": [
+      0.0352,
+      0.1034
+     ]
+    },
+    "literature review": {
+     "n": 12,
+     "over_threshold": 1,
+     "share": 0.0833,
+     "interval_95": [
+      0.0149,
+      0.3539
+     ]
+    },
+    "method": {
+     "n": 188,
+     "over_threshold": 7,
+     "share": 0.0372,
+     "interval_95": [
+      0.0182,
+      0.0749
+     ]
+    },
+    "other": {
+     "n": 222,
+     "over_threshold": 53,
+     "share": 0.2387,
+     "interval_95": [
+      0.1874,
+      0.299
+     ]
+    },
+    "results": {
+     "n": 179,
+     "over_threshold": 26,
+     "share": 0.1453,
+     "interval_95": [
+      0.1011,
+      0.2043
+     ]
+    }
+   }
+  },
+  "passages": {
+   "all": {
+    "n": 5657,
+    "over_threshold": 248,
+    "share": 0.0438,
+    "interval_95": [
+     0.0388,
+     0.0495
+    ]
+   },
+   "by_type": {
+    "full paper": {
+     "n": 4967,
+     "over_threshold": 205,
+     "share": 0.0413,
+     "interval_95": [
+      0.0361,
+      0.0472
+     ]
+    },
+    "thesis": {
+     "n": 690,
+     "over_threshold": 43,
+     "share": 0.0623,
+     "interval_95": [
+      0.0466,
+      0.0829
+     ]
+    }
+   },
+   "by_length_words": {
+    "150-299": {
+     "n": 2065,
+     "over_threshold": 69,
+     "share": 0.0334,
+     "interval_95": [
+      0.0265,
+      0.0421
+     ]
+    },
+    "300+": {
+     "n": 585,
+     "over_threshold": 51,
+     "share": 0.0872,
+     "interval_95": [
+      0.0669,
+      0.1128
+     ]
+    },
+    "80-149": {
+     "n": 3007,
+     "over_threshold": 128,
+     "share": 0.0426,
+     "interval_95": [
+      0.0359,
+      0.0504
+     ]
+    }
+   }
+  }
+ },
+ "mixed_authorship": {
+  "generators": [
+   "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "too_short_to_score": 14,
+  "over_threshold_by_category": {
+   "alternating": {
+    "n": 40,
+    "over_threshold": 1,
+    "share": 0.025,
+    "interval_95": [
+     0.0044,
+     0.1288
+    ]
+   },
+   "entirely AI": {
+    "n": 36,
+    "over_threshold": 11,
+    "share": 0.3056,
+    "interval_95": [
+     0.18,
+     0.4686
+    ]
+   },
+   "entirely human": {
+    "n": 40,
+    "over_threshold": 1,
+    "share": 0.025,
+    "interval_95": [
+     0.0044,
+     0.1288
+    ]
+   },
+   "human edited with AI": {
+    "n": 30,
+    "over_threshold": 4,
+    "share": 0.1333,
+    "interval_95": [
+     0.0531,
+     0.2968
+    ]
+   }
+  },
+  "over_threshold_by_generator_and_category": {
+   "HuggingFaceTB/SmolLM2-360M-Instruct": {
+    "alternating": {
+     "n": 20,
+     "over_threshold": 1,
+     "share": 0.05,
+     "interval_95": [
+      0.0089,
+      0.2361
+     ]
+    },
+    "entirely AI": {
+     "n": 17,
+     "over_threshold": 3,
+     "share": 0.1765,
+     "interval_95": [
+      0.0619,
+      0.4103
+     ]
+    },
+    "entirely human": {
+     "n": 20,
+     "over_threshold": 1,
+     "share": 0.05,
+     "interval_95": [
+      0.0089,
+      0.2361
+     ]
+    },
+    "human edited with AI": {
+     "n": 14,
+     "over_threshold": 3,
+     "share": 0.2143,
+     "interval_95": [
+      0.0757,
+      0.4759
+     ]
+    }
+   },
+   "Qwen/Qwen2.5-0.5B-Instruct": {
+    "alternating": {
+     "n": 20,
+     "over_threshold": 0,
+     "share": 0.0,
+     "interval_95": [
+      0,
+      0.1611
+     ]
+    },
+    "entirely AI": {
+     "n": 19,
+     "over_threshold": 8,
+     "share": 0.4211,
+     "interval_95": [
+      0.2314,
+      0.6372
+     ]
+    },
+    "entirely human": {
+     "n": 20,
+     "over_threshold": 0,
+     "share": 0.0,
+     "interval_95": [
+      0,
+      0.1611
+     ]
+    },
+    "human edited with AI": {
+     "n": 16,
+     "over_threshold": 1,
+     "share": 0.0625,
+     "interval_95": [
+      0.0111,
+      0.2833
+     ]
+    }
+   }
+  },
+  "entirely_human_vs_entirely_AI": {
+   "n_human": 40,
+   "n_ai": 36,
+   "precision": 0.9167,
+   "recall": 0.3056,
+   "f1": 0.4583,
+   "roc_auc": 0.8389,
+   "pr_auc": 0.8382
+  },
+  "not_evaluated": [
+   "AI substantially revised by humans (needs human revisers)",
+   "languages other than English",
+   "large commercial assistants",
+   "tables and equations (removed at extraction)"
+  ]
+ }
+}

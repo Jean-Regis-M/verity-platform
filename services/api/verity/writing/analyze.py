@@ -156,7 +156,7 @@ def findings(text: str) -> list[dict]:
                                     "Keep it if it is a technical term; otherwise vary or restructure."))
 
     # bullet-heavy prose
-    bullets = re.findall(r"(?m)^\s*(?:[-*•]|\d+[.)])\s+.+$", text)
+    bullets = re.findall(r"(?m)^[^\S\n]*(?:[-*•]|\d+[.)])[^\S\n]+.+$", text)
     if len(bullets) >= 8 and sum(len(words(b)) for b in bullets) / n_words > 0.6:
         out.append(_finding(text, 0, min(len(text), 80), "bullet-heavy",
                             "Most of the text is in bullet points.",

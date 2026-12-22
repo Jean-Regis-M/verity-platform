@@ -280,10 +280,10 @@
    "description": "Baseline on other academic document types",
    "input": "Essays, theses, full papers, methods sections",
    "expected": "Recorded metrics",
-   "actual": "No licensed, provenance-documented dataset was assembled",
-   "status": "Blocked",
-   "correction": "",
-   "retest": ""
+   "actual": "224 human-written full papers and theses: 85 scored over the AI threshold as whole documents (theses 17 of 24); 4.4% of 5657 passages",
+   "status": "Failed",
+   "correction": "Documents over 1000 words are never labelled elevated",
+   "retest": "Unit test passes; the score itself is unchanged"
   },
   {
    "id": "P5-01",
@@ -412,8 +412,8 @@
    "description": "AI-edited, translated and mixed-authorship text",
    "input": "Verified mixed-origin samples",
    "expected": "Measured behaviour",
-   "actual": "No dataset with documented provenance",
-   "status": "Blocked",
+   "actual": "Small local models only: 31% of AI passages, 13% of AI-edited and 2.5% of alternating passages over the threshold. Revised-AI text and translation not tested",
+   "status": "Failed",
    "correction": "",
    "retest": ""
   },
@@ -522,7 +522,7 @@
    "description": "Complete journeys in a browser",
    "input": "Playwright suite, local build",
    "expected": "All pass",
-   "actual": "19 passed, 1 skipped (screenshot capture), local build with a local API",
+   "actual": "25 passed, local build with a local API (screenshot capture excluded)",
    "status": "Passed",
    "correction": "",
    "retest": ""
@@ -577,10 +577,10 @@
    "description": "Request limits, errors, logging, ingestion token, CORS",
    "input": "tests/integration/test_api.py",
    "expected": "All pass",
-   "actual": "12 tests pass",
+   "actual": "Hostile-request tests in tests/security pass",
    "status": "Passed",
-   "correction": "",
-   "retest": ""
+   "correction": "Three slow inputs were fixed (rewrite, sentence splitting, list detection)",
+   "retest": "Each under 3 s; were 19 to 326 s"
   },
   {
    "id": "P12-02",
@@ -610,8 +610,8 @@
    "description": "Dynamic security scan",
    "input": "HawkScan",
    "expected": "No high findings",
-   "actual": "No StackHawk API key, so no scan ran",
-   "status": "Blocked",
+   "actual": "OWASP ZAP 2.17.1 on the local API and web build: 1 high (false positive), 3 medium, 1 low. Header findings on static hosting stay open",
+   "status": "Passed",
    "correction": "",
    "retest": ""
   },
@@ -654,10 +654,10 @@
    "description": "Screen reader and contrast audit",
    "input": "Manual or automated audit",
    "expected": "No critical issues",
-   "actual": "Not run",
-   "status": "Not tested",
-   "correction": "",
-   "retest": ""
+   "actual": "Contrast checked in the browser on 16 routes, light and dark. NVDA run stopped part way; most workflows not heard",
+   "status": "Blocked",
+   "correction": "Page changes now move focus to the heading and set the title",
+   "retest": "Browser test passes"
   },
   {
    "id": "P14-01",
