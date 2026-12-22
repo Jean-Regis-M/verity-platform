@@ -133,3 +133,9 @@ def test_readability_of_empty_and_normal_text():
 def test_protect_finds_citation_styles():
     kinds = [p.kind for p in find_protected("A (Smith et al., 2019, p. 4) B [1, 2] C (n.d.)")]
     assert kinds.count("citation") == 3
+
+
+def test_a_word_ending_in_an_is_not_read_as_an_article():
+    for text in ("The librarian is able to help.", "A human is able to judge this.", "The plan is able to work."):
+        revised = rewrite(text, goal="clarity", level="moderate")["revised"]
+        assert revised == text.replace("is able to", "can")

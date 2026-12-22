@@ -90,7 +90,8 @@ def _phrase_edits(text, table, *, category, rule, message, level, confidence="hi
                     replacement = text[end].upper()
                     end += 1
             else:
-                article = re.search(r"\b([Aa]n?) $", text[max(0, start - 3) : start])
+                # one character more than "an " so that the end of a word ("librarian ") never matches
+                article = re.search(r"\b([Aa]n?) $", text[max(0, start - 4) : start])
                 if article:
                     wanted = _match_case(article.group(1), _article_for(replacement))
                     if wanted.lower() != article.group(1).lower():

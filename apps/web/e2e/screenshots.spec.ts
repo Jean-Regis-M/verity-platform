@@ -35,6 +35,9 @@ test('screenshots', async ({ page }) => {
   await page.goto('#/humanize')
   await page.getByRole('button', { name: 'Analyse and rewrite' }).click()
   await expect(page.getByTestId('changes')).toBeVisible()
+  await page.getByRole('button', { name: 'Accept all' }).click()
+  await show('original')
+  await page.mouse.wheel(0, -90)
   await shot(page, 'humanizer')
 
   await page.goto('#/originality')
