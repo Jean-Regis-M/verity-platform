@@ -102,12 +102,16 @@ export function Editor({
     if (editor) onReady?.(editor)
   }, [editor, onReady])
 
+  // Only react to replacements made after this editor opened; it already starts from store.html.
+  const applied = useRef(store.revision)
   useEffect(() => {
-    if (editor && store.revision) editor.commands.setContent(store.html, { emitUpdate: false })
+    if (!editor || editor.isDestroyed || applied.current === store.revision) return
+    applied.current = store.revision
+    editor.commands.setContent(store.html, { emitUpdate: false })
   }, [store.revision]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!editor) return
+    if (!editor || editor.isDestroyed) return
     const all = marks.map((m) => (m.id === focus ? { ...m, className: `${m.className} hl-active` } : m))
     editor.view.dispatch(editor.state.tr.setMeta(key, all))
     if (focus) editor.view.dom.querySelector(`[data-mark="${CSS.escape(focus)}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })

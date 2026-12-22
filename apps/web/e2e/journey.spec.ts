@@ -156,3 +156,16 @@ test('paste on the home page, run a check, copy and download the report', async 
   await expect(page.getByLabel('Text to improve')).toHaveValue('A short note read from a file.')
   expect(errors).toEqual([])
 })
+
+test('text typed outside the editor opens in the editor', async ({ page }) => {
+  const errors = watch(page)
+  await page.goto('')
+  await page.getByLabel('Your text').fill('A sentence typed on the home page.')
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Grammar and style' }).click()
+  await expect(page.getByRole('textbox', { name: 'Document editor' })).toContainText('typed on the home page')
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Plagiarism checker' }).click()
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Grammar and style' }).click()
+  await expect(page.getByRole('textbox', { name: 'Document editor' })).toBeVisible()
+  expect(errors).toEqual([])
+})
