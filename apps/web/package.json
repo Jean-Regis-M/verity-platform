@@ -20,7 +20,7 @@
     "@tiptap/react": "^3.35.3",
     "@tiptap/starter-kit": "^3.35.3",
     "diff": "^9.0.0",
-    "docx": "^9.19.0",
+    "docx": "^9.21.0",
     "harper.js": "^3.2.0",
     "jszip": "^3.10.2",
     "lucide-react": "^1.95.0",
